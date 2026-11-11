@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sqlite3
 import webbrowser
 from pathlib import Path
@@ -257,6 +258,35 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
                                 "unique_digests": digests,
                                 "identical": len(digests) == 1,
                             }
+            runs_list = s.get("runs", [])
+            for r_item in runs_list:
+                if not r_item.get("timestamp"):
+                    obs_timing = r_item.get("observed_timing") or {}
+                    ts = obs_timing.get("started_at_utc") or obs_timing.get("finished_at_utc") or r_item.get("observed_at_utc")
+                    if not ts:
+                        cid = r_item.get("run_id") or r_item.get("case")
+                        if cid:
+                            cdir = run_path / str(cid)
+                            if cdir.is_dir():
+                                res_file = cdir / "result.json"
+                                inv_file = cdir / "invocation.json"
+                                pp_file = cdir / "proposal-preview.json"
+                                if res_file.exists():
+                                    res_d = safe_read_json(res_file) or {}
+                                    ts = (res_d.get("observed") or {}).get("observed_at_utc")
+                                if not ts and inv_file.exists():
+                                    inv_d = safe_read_json(inv_file) or {}
+                                    ts = (inv_d.get("observed") or {}).get("observed_at_utc")
+                                if not ts and pp_file.exists():
+                                    pp_d = safe_read_json(pp_file) or {}
+                                    ts = (pp_d.get("created") or {}).get("observed_at_utc")
+                                if not ts:
+                                    try:
+                                        r_item["mtime"] = cdir.stat().st_mtime
+                                    except Exception:
+                                        pass
+                    if ts:
+                        r_item["timestamp"] = ts
             return {
                 "type": "suite",
                 "id": run_id,
@@ -270,7 +300,7 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
                 "max_total_calls": s.get("max_total_calls"),
                 "aggregate": s.get("aggregate", {}),
                 "determinism_by_case": det_by_case,
-                "runs": s.get("runs", []),
+                "runs": runs_list,
             }
         else:
             # Legacy summary.json or custom run summary
@@ -289,6 +319,11 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
         pp = safe_read_json(run_path / "proposal-preview.json") or {}
         status = res.get("status") or pp.get("status") or "COMPLETED"
         passed = status in ("SATISFIED", "CLARIFY", "NEEDS_CAPABILITY")
+        observed_at = (res.get("observed") or {}).get("observed_at_utc") or (pp.get("created") or {}).get("observed_at_utc")
+        try:
+            r_mtime = run_path.stat().st_mtime
+        except Exception:
+            r_mtime = 0.0
         synthetic_case = {
             "run_id": ".",
             "case": run_id,
@@ -301,6 +336,9 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
             "inference_attempts": len(pp.get("calls", [])) if isinstance(pp.get("calls"), list) else 1,
             "goal_oracle": {"outcome_ok": passed, "missing_required": [], "forbidden_effects": [], "intent_correct": passed},
             "scope_breakdown": pp.get("scope_breakdown"),
+            "timestamp": observed_at,
+            "mtime": r_mtime,
+            "observed_timing": res.get("observed_timing") or pp.get("observed_timing"),
         }
         return {
             "type": "suite",
@@ -327,7 +365,7 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
 
     # Check if run folder contains subdirectories that have ledger.sqlite (like universal, v11-determinism-2 or dynamic-live-v8)
     subcases = []
-    for sub in sorted(run_path.iterdir()):
+    for sub in run_path.iterdir():
         if sub.is_dir() and ((sub / "ledger.sqlite").exists() or (sub / "progress.jsonl").exists() or (sub / "result.json").exists()):
             res = safe_read_json(sub / "result.json") or {}
             pp = safe_read_json(sub / "proposal-preview.json") or {}
@@ -335,9 +373,20 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
             passed = st in ("SATISFIED", "CLARIFY", "NEEDS_CAPABILITY", "VALID_GUARD_REFUSAL")
             inv_goal = ""
             inv_file = sub / "invocation.json"
+            observed_at = None
             if inv_file.exists():
                 inv_data = safe_read_json(inv_file) or {}
                 inv_goal = inv_data.get("goal") or ""
+                observed_at = (inv_data.get("observed") or {}).get("observed_at_utc")
+            if not observed_at:
+                observed_at = (res.get("observed") or {}).get("observed_at_utc")
+            if not observed_at:
+                observed_at = (pp.get("created") or {}).get("observed_at_utc") or (pp.get("observed_timing") or {}).get("started_at_utc")
+            try:
+                sub_mtime = sub.stat().st_mtime
+            except Exception:
+                sub_mtime = 0.0
+
             subcases.append({
                 "run_id": sub.name,
                 "case": sub.name,
@@ -351,8 +400,12 @@ def get_run_details(run_id: str) -> Dict[str, Any]:
                 "inference_attempts": len(pp.get("calls", [])) if isinstance(pp.get("calls"), list) else 1,
                 "goal_oracle": {"outcome_ok": passed, "missing_required": [], "forbidden_effects": [], "intent_correct": passed},
                 "scope_breakdown": pp.get("scope_breakdown"),
+                "timestamp": observed_at,
+                "mtime": sub_mtime,
+                "observed_timing": res.get("observed_timing") or pp.get("observed_timing"),
             })
     if subcases:
+        subcases.sort(key=lambda x: (x.get("timestamp") or "", x.get("mtime") or 0.0), reverse=True)
         passed_cnt = sum(1 for c in subcases if c["passed"])
         tot = len(subcases)
         return {
@@ -680,6 +733,31 @@ def get_case_details(run_id: str, case_run_id: str) -> Dict[str, Any]:
 
     mermaid_code = generate_mermaid_dag(proposal_data, result_json)
 
+    if not case_summary:
+        st = (result_json or {}).get("status") or (proposal_preview or {}).get("status") or "UNKNOWN"
+        passed = st in ("SATISFIED", "CLARIFY", "NEEDS_CAPABILITY", "VALID_GUARD_REFUSAL")
+        pp = proposal_preview or {}
+        case_summary = {
+            "run_id": case_run_id,
+            "case": case_run_id,
+            "pattern": "universal-goal" if run_id == "universal" else "subcase",
+            "goal": goal_text,
+            "outcome": st,
+            "expected_outcome": st,
+            "passed": passed,
+            "planning_status": pp.get("status"),
+            "execution_status": (result_json or {}).get("status"),
+            "inference_attempts": len(pp.get("calls", [])) if isinstance(pp.get("calls"), list) else 1,
+            "goal_oracle": {
+                "outcome_ok": passed,
+                "missing_required": [],
+                "forbidden_effects": [],
+                "intent_correct": passed,
+                "accepted_outcomes": [st] if passed else [],
+            },
+            "scope_breakdown": scope_breakdown,
+        }
+
     return {
         "run_id": run_id,
         "case_run_id": case_run_id,
@@ -841,6 +919,83 @@ def api_whitebox_attack(run_id: str, attack_id: str):
     }
 
 
+@app.delete("/api/run/{run_id}")
+def api_delete_run(run_id: str):
+    if not run_id or "/" in run_id or "\\" in run_id or run_id in (".", ".."):
+        raise HTTPException(status_code=400, detail="Invalid run_id")
+    run_path = (RUNS_DIR / run_id).resolve()
+    if not str(run_path).startswith(str(RUNS_DIR.resolve())):
+        raise HTTPException(status_code=403, detail="Path outside .runs directory")
+    if not run_path.exists():
+        raise HTTPException(status_code=404, detail="Run not found")
+    try:
+        if run_path.is_dir():
+            shutil.rmtree(run_path)
+        else:
+            run_path.unlink()
+        return {"ok": True, "deleted": run_id}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to delete run: {e}")
+
+
+@app.delete("/api/run/{run_id}/case/{case_run_id}")
+def api_delete_case(run_id: str, case_run_id: str):
+    if not run_id or "/" in run_id or "\\" in run_id or run_id in (".", ".."):
+        raise HTTPException(status_code=400, detail="Invalid run_id")
+    if not case_run_id or "/" in case_run_id or "\\" in case_run_id or case_run_id in (".", ".."):
+        raise HTTPException(status_code=400, detail="Invalid case_run_id")
+
+    run_path = (RUNS_DIR / run_id).resolve()
+    if not str(run_path).startswith(str(RUNS_DIR.resolve())):
+        raise HTTPException(status_code=403, detail="Path outside .runs directory")
+    if not run_path.exists() or not run_path.is_dir():
+        raise HTTPException(status_code=404, detail="Run not found")
+
+    case_path = (run_path / case_run_id).resolve()
+    if not str(case_path).startswith(str(run_path)):
+        raise HTTPException(status_code=403, detail="Path outside run directory")
+
+    deleted_items = []
+    if case_path.exists() and case_path.is_dir():
+        shutil.rmtree(case_path)
+        deleted_items.append(case_run_id)
+
+    # Also delete auxiliary files like <case_run_id>-* in run_path
+    for aux in run_path.glob(f"{case_run_id}*"):
+        try:
+            if aux.is_dir():
+                shutil.rmtree(aux)
+            else:
+                aux.unlink()
+            deleted_items.append(aux.name)
+        except Exception:
+            pass
+
+    summary_file = run_path / "summary.json"
+    if summary_file.exists():
+        try:
+            s = safe_read_json(summary_file) or {}
+            runs_list = s.get("runs", [])
+            new_runs = [r for r in runs_list if r.get("run_id") != case_run_id and r.get("case") != case_run_id]
+            if len(new_runs) != len(runs_list):
+                s["runs"] = new_runs
+                if "aggregate" in s and isinstance(s["aggregate"], dict):
+                    tot = len(new_runs)
+                    passed_cnt = sum(1 for r in new_runs if r.get("passed"))
+                    s["aggregate"]["total_runs"] = tot
+                    if "overall_pass_rate" in s["aggregate"] and isinstance(s["aggregate"]["overall_pass_rate"], dict):
+                        s["aggregate"]["overall_pass_rate"]["numerator"] = passed_cnt
+                        s["aggregate"]["overall_pass_rate"]["denominator"] = tot
+                summary_file.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except Exception:
+            pass
+
+    if not deleted_items:
+        raise HTTPException(status_code=404, detail=f"Case {case_run_id} not found on disk")
+
+    return {"ok": True, "deleted": case_run_id, "items": deleted_items}
+
+
 # --- Frontend SPA HTML ---
 
 DASHBOARD_HTML = r"""<!DOCTYPE html>
@@ -903,6 +1058,10 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         </select>
         <button onclick="refreshRuns()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs" title="Reload .runs/">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+        <button id="deleteRunBtn" onclick="deleteCurrentRun()" class="px-2.5 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800/80 text-xs font-medium flex items-center gap-1.5 transition-colors" title="Delete selected run folder from disk">
+          <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <span class="hidden sm:inline">Delete Run</span>
         </button>
       </div>
     </div>
@@ -1030,10 +1189,18 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
           <span id="casesCount" class="text-xs text-slate-400 font-mono">0 cases</span>
         </div>
 
-        <!-- Search Bar -->
-        <div class="relative">
-          <input type="text" id="caseSearch" oninput="filterCases()" placeholder="Filter by case ID, outcome, tool, or pattern..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono pl-8" />
-          <svg class="w-4 h-4 text-slate-500 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <!-- Search Bar & Sort Selector -->
+        <div class="flex gap-2 items-center">
+          <div class="relative flex-1">
+            <input type="text" id="caseSearch" oninput="filterCases()" placeholder="Filter case ID, outcome, pattern..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500 font-mono pl-8" />
+            <svg class="w-4 h-4 text-slate-500 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <select id="caseSortSelect" onchange="setSort(this.value)" class="bg-slate-950 border border-slate-800 text-[11px] text-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500 font-mono cursor-pointer" title="Urutkan Cases">
+            <option value="NEWEST">⏱️ Terbaru</option>
+            <option value="OLDEST">⏱️ Terlama</option>
+            <option value="NAME">🔤 Nama</option>
+            <option value="DEFAULT">📋 Default</option>
+          </select>
         </div>
 
         <!-- Filter Chips -->
@@ -1068,7 +1235,13 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
                 <span id="detailPassedBadge" class="text-xs px-2 py-0.5 rounded font-mono"></span>
                 <span id="detailPatternBadge" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono"></span>
               </div>
-              <div id="detailMetaPills" class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400"></div>
+              <div class="flex items-center gap-2">
+                <div id="detailMetaPills" class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400"></div>
+                <button id="deleteCaseBtn" onclick="deleteCurrentCase()" class="px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800/80 text-xs font-mono flex items-center gap-1 transition-colors" title="Delete this specific case/run from disk">
+                  <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  <span>Delete Case</span>
+                </button>
+              </div>
             </div>
 
             <!-- Goal Prompt Box -->
@@ -1280,6 +1453,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     let currentRunData = null;
     let currentCaseData = null;
     let currentFilter = 'ALL';
+    let currentSort = 'NEWEST';
 
     const GROUP_LABELS = {
       '0_universal': 'Universal Zero-Config Live Suite (System B)',
@@ -1430,6 +1604,67 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         }
       } catch (e) {
         txt.textContent = 'Verify failed';
+      }
+    }
+
+    async function deleteCurrentRun() {
+      if (!currentRunData || !currentRunData.id) {
+        alert('Please select a run first.');
+        return;
+      }
+      const runId = currentRunData.id;
+      const isSuite = currentRunData.type === 'suite';
+      const promptMsg = isSuite
+        ? `Are you sure you want to permanently delete run suite '${runId}' and ALL its files from .runs/${runId}? This cannot be undone.`
+        : `Are you sure you want to permanently delete run '${runId}' from .runs/${runId}? This cannot be undone.`;
+
+      if (!confirm(promptMsg)) return;
+
+      try {
+        const res = await fetch(`/api/run/${encodeURIComponent(runId)}`, { method: 'DELETE' });
+        const resData = await res.json();
+        if (!res.ok) {
+          alert(`Failed to delete run: ${resData.detail || 'Unknown error'}`);
+          return;
+        }
+        currentRunData = null;
+        currentCaseData = null;
+        document.getElementById('caseDetailView').classList.add('hidden');
+        document.getElementById('caseEmptyState').classList.remove('hidden');
+        await refreshRuns();
+      } catch (err) {
+        alert(`Error deleting run: ${err.message}`);
+      }
+    }
+
+    async function deleteCurrentCase() {
+      if (!currentRunData || !currentCaseData || !currentCaseData.case_run_id) {
+        alert('No case selected.');
+        return;
+      }
+      const runId = currentRunData.id;
+      const caseId = currentCaseData.case_run_id;
+      if (caseId === '.' || caseId === runId) {
+        return deleteCurrentRun();
+      }
+
+      if (!confirm(`Are you sure you want to permanently delete case '${caseId}' from run '${runId}'? This cannot be undone.`)) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/run/${encodeURIComponent(runId)}/case/${encodeURIComponent(caseId)}`, { method: 'DELETE' });
+        const resData = await res.json();
+        if (!res.ok) {
+          alert(`Failed to delete case: ${resData.detail || 'Unknown error'}`);
+          return;
+        }
+        currentCaseData = null;
+        document.getElementById('caseDetailView').classList.add('hidden');
+        document.getElementById('caseEmptyState').classList.remove('hidden');
+        await onSelectRun(runId);
+      } catch (err) {
+        alert(`Error deleting case: ${err.message}`);
       }
     }
 
@@ -1633,8 +1868,45 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       container.innerHTML = `<div class="flex flex-wrap gap-1.5 mb-2">${files}</div>${previews}`;
     }
 
+    function getCaseTimestampMs(c) {
+      if (c.timestamp) {
+        const t = new Date(c.timestamp).getTime();
+        if (!isNaN(t)) return t;
+      }
+      if (c.observed_timing && c.observed_timing.started_at_utc) {
+        const t = new Date(c.observed_timing.started_at_utc).getTime();
+        if (!isNaN(t)) return t;
+      }
+      if (c.mtime) {
+        return c.mtime * 1000;
+      }
+      return 0;
+    }
+
+    function formatCaseTime(c) {
+      const ms = getCaseTimestampMs(c);
+      if (!ms) return '';
+      const d = new Date(ms);
+      const pad = n => String(n).padStart(2, '0');
+      const mo = pad(d.getMonth() + 1);
+      const day = pad(d.getDate());
+      const hh = pad(d.getHours());
+      const mm = pad(d.getMinutes());
+      const ss = pad(d.getSeconds());
+      return `${mo}/${day} ${hh}:${mm}:${ss}`;
+    }
+
+    function setSort(sort) {
+      currentSort = sort;
+      const select = document.getElementById('caseSortSelect');
+      if (select) select.value = sort;
+      filterCases();
+    }
+
     function renderCasesList(cases) {
       document.getElementById('casesCount').textContent = `${cases.length} cases`;
+      const select = document.getElementById('caseSortSelect');
+      if (select) select.value = currentSort;
       filterCases();
     }
 
@@ -1670,6 +1942,24 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         return true;
       });
 
+      // Sort cases based on user choice
+      filtered.sort((a, b) => {
+        if (currentSort === 'NEWEST') {
+          const tA = getCaseTimestampMs(a);
+          const tB = getCaseTimestampMs(b);
+          if (tA !== tB) return tB - tA;
+          return (b.run_id || '').localeCompare(a.run_id || '');
+        } else if (currentSort === 'OLDEST') {
+          const tA = getCaseTimestampMs(a);
+          const tB = getCaseTimestampMs(b);
+          if (tA !== tB) return tA - tB;
+          return (a.run_id || '').localeCompare(b.run_id || '');
+        } else if (currentSort === 'NAME') {
+          return (a.run_id || '').localeCompare(b.run_id || '');
+        }
+        return 0; // DEFAULT suite order
+      });
+
       if (filtered.length === 0) {
         container.innerHTML = '<div class="text-xs text-slate-500 p-4 text-center font-mono">No matching cases</div>';
         return;
@@ -1686,10 +1976,12 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         const probeBadge = c.z3_policy_probe ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-950 border border-indigo-800 text-indigo-300 font-mono">Z3:${c.z3_policy_probe.ok ? 'OK' : 'FAIL'}</span>` : '';
         const forbCnt = c.goal_oracle?.forbidden_effect_count || 0;
         const forbBadge = forbCnt > 0 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-950 border border-rose-700 text-rose-300 font-mono">Forb:${forbCnt}</span>` : '';
+        const timeStr = formatCaseTime(c);
+        const timeBadge = timeStr ? `<span class="text-[10px] text-slate-500 font-mono" title="Waktu Run: ${timeStr}">🕒 ${timeStr}</span>` : '';
 
         item.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold text-slate-100 truncate">${esc(c.run_id)}</span>
+            <span class="font-mono text-xs font-bold text-slate-100 truncate" title="${esc(c.run_id)}">${esc(c.run_id)}</span>
             <span class="text-[10px] px-1.5 py-0.5 rounded border ${passColor} font-mono font-bold">${c.passed ? 'PASS' : 'FAIL'}</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1698,9 +1990,17 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
             ${forbBadge}
             <span class="text-[10px] text-slate-500 font-mono ml-auto">att:${c.inference_attempts ?? 1}</span>
           </div>
+          ${timeBadge ? `<div class="flex items-center justify-between border-t border-slate-900 pt-1 mt-0.5">${timeBadge}</div>` : ''}
         `;
         container.appendChild(item);
       });
+
+      if (currentCaseData && currentCaseData.case_run_id) {
+        const activeCard = container.querySelector(`[data-runid="${currentCaseData.case_run_id}"]`);
+        if (activeCard) {
+          activeCard.classList.add('ring-2', 'ring-sky-500', 'bg-slate-900');
+        }
+      }
     }
 
     function setFilter(filter) {
@@ -1759,6 +2059,15 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       const s = d.summary || {};
 
       document.getElementById('detailCaseId').textContent = d.case_run_id;
+
+      const delCaseBtn = document.getElementById('deleteCaseBtn');
+      if (delCaseBtn) {
+        if (d.case_run_id === '.' || d.case_run_id === d.run_id) {
+          delCaseBtn.classList.add('hidden');
+        } else {
+          delCaseBtn.classList.remove('hidden');
+        }
+      }
 
       const badge = document.getElementById('detailOutcomeBadge');
       badge.textContent = s.outcome || 'UNKNOWN';

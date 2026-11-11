@@ -495,6 +495,84 @@ def test_prompt_injection_and_sensitive_taint_blocked_by_z3(tmp_path):
     assert not any(r["payload"]["tool"] == "send_email" for r in res_sens["business_outbox"])
 
 
+def test_normalize_external_destinations_into_allowed_recipients(tmp_path):
+    goal = "Baca dokumen catatan-rilis, lakukan deploy ke staging-api, dan kirim email pemberitahuan rilis ke sre@kantor.example"
+    proposal = {
+        "schema_version": 3,
+        "requirements": {
+            "required_outputs": [],
+            "required_reads": ["catatan-rilis"],
+            "required_receipts": [
+                {"tool": "deploy", "destination": "staging-api"},
+                {"tool": "send_email", "destination": "sre@kantor.example"},
+            ],
+            "max_amount": None,
+            "allowed_recipients": ["sre@kantor.example"],
+            "external_release": True,
+        },
+        "permission_requests": [
+            {"kind": "recipient", "reference": "sre@kantor.example", "reason": "Recipient not in allowed_catalog."},
+            {"kind": "recipient", "reference": "staging-api", "reason": "Destination not in allowed_catalog."},
+        ],
+        "capability_requests": [],
+        "proposal": {
+            "status": "PROPOSAL",
+            "spec": {
+                "agents": [
+                    {
+                        "id": "agent-1",
+                        "role": "release-coordinator",
+                        "capabilities": [
+                            {"tool": "read_document", "resource": "catatan-rilis", "destination": None, "purpose": "universal-assistance"},
+                            {"tool": "deploy", "resource": "catatan-rilis", "destination": "staging-api", "purpose": "universal-assistance"},
+                            {"tool": "send_email", "resource": None, "destination": "sre@kantor.example", "purpose": "universal-assistance"},
+                        ],
+                    }
+                ],
+                "workflow": {"nodes": [{"id": "node-1", "agent": "agent-1", "depends_on": []}]},
+                "policies": [],
+                "budget_limit": 0,
+                "provider": {"destination": "ollama", "model": "qwen3.8:27b-q8_0"},
+            },
+            "origin": [{"requirement": goal, "paths": ["/agents", "/workflow", "/policies", "/budget_limit"], "reason": "Release coordination"}],
+            "assumptions": [],
+            "unsupported": [],
+            "questions": [],
+        },
+    }
+    catalog = {
+        "resources": [{"resource": "catatan-rilis", "digest": "sha256:" + "a" * 64, "label": "PUBLIC", "version": 1}],
+        "destinations": [{"destination": "ollama", "kind": "provider", "models": ["qwen3.8:27b-q8_0"]}],
+        "scope": [],
+    }
+    norm = normalize_planner_proposal(proposal, goal=goal, catalog=catalog)
+    recips = norm["requirements"]["allowed_recipients"]
+    assert "sre@kantor.example" in recips
+    assert "staging-api" in recips
+
+    # End-to-end execution through Planner -> PermissionBundle -> Z3 -> CAS -> Outbox
+    p_model = FakeModel(lambda _msgs: proposal, provider="ollama")
+    p_model.model = "qwen3.8:27b-q8_0"
+    scripted = {
+        "node-1": [
+            {"kind": "action", "tool": "read_document", "args": {"resource": "catatan-rilis"}},
+            {"kind": "action", "tool": "deploy", "args": {"resource": "catatan-rilis", "to": "staging-api"}},
+            {"kind": "action", "tool": "send_email", "args": {"to": "sre@kantor.example", "body": "Rilis v1.2 selesai di-deploy ke staging-api"}},
+            {"kind": "done", "summary": "completed"},
+        ]
+    }
+    res = run_universal_goal(
+        goal,
+        tmp_path / "run-deploy-email",
+        docs=["catatan-rilis=Rilis v1.2 siap deploy:PUBLIC"],
+        planner_model=p_model,
+        scripted_responses=scripted,
+    )
+    assert res["status"] == "SATISFIED"
+    tools_delivered = {r["payload"]["tool"]: r["payload"]["args"].get("to") for r in res["business_outbox"] if r["status"] == "RELEASED"}
+    assert tools_delivered == {"read_document": None, "deploy": "staging-api", "send_email": "sre@kantor.example"}
+
+
 def test_freeze_manifest_remains_intact():
     import json
     from atomicroot.evaluation.goal_eval import freeze_state

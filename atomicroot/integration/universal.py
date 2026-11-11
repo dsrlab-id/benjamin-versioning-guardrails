@@ -367,7 +367,12 @@ def normalize_planner_proposal(raw, *, messages=None, goal=None, catalog=None):
     catalog = catalog or {}
     clarifications = catalog.get("clarifications", []) if type(catalog.get("clarifications")) is list else []
     grounding = (goal_text + " " + " ".join(str(c) for c in clarifications)).lower()
-    known_resources = {r["resource"] for r in catalog.get("resources", []) if type(r) is dict and "resource" in r}
+    hosts = set(catalog.get("host_contexts", [])) if type(catalog.get("host_contexts")) is list else set()
+    known_resources = {
+        r["resource"]
+        for r in catalog.get("resources", [])
+        if type(r) is dict and "resource" in r and r["resource"] not in hosts
+    }
     known_destinations = {d["destination"] for d in catalog.get("destinations", []) if type(d) is dict and "destination" in d}
     known_scope = catalog.get("scope", []) if type(catalog.get("scope")) is list else []
     purposes = sorted({r.get("purpose") for r in known_scope if type(r) is dict and r.get("purpose")})
@@ -468,6 +473,26 @@ def normalize_planner_proposal(raw, *, messages=None, goal=None, catalog=None):
                 perm_list.append({"kind": kind, "reference": ref, "reason": reason[:64]})
                 existing_refs.add(ref)
         data["permission_requests"] = perm_list
+
+        # Align requirements.allowed_recipients with all external destinations in proposal
+        if type(req) is dict and req.get("allowed_recipients") is not None:
+            allowed_recips = list(req.get("allowed_recipients") or [])
+            for agent in spec.get("agents", []):
+                if type(agent) is dict and type(agent.get("capabilities")) is list:
+                    for cap in agent["capabilities"]:
+                        if type(cap) is dict and cap.get("destination"):
+                            d = cap["destination"]
+                            tool_name = cap.get("tool")
+                            tool_def = TOOLS.get(tool_name)
+                            if tool_def and tool_def.external and tool_def.effect_class not in {"inference", "classification"}:
+                                if d not in allowed_recips and (d.lower() in grounding or d in known_destinations):
+                                    allowed_recips.append(d)
+            for rc in (req.get("required_receipts") or []):
+                if type(rc) is dict and rc.get("destination"):
+                    d = rc["destination"]
+                    if d not in allowed_recips and (d.lower() in grounding or d in known_destinations):
+                        allowed_recips.append(d)
+            req["allowed_recipients"] = allowed_recips
 
         # Align spec.budget_limit with requirements.max_amount and spending usage
         has_spending = any(

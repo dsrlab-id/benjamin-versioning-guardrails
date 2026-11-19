@@ -33,7 +33,9 @@
     "examples/phase55/eval/adversarial-v2-cases.json": "sha256:3481d427135832ae31d75975c8e9b7989b25281db5d5b948e5a4c1f411c35fe0",
     "examples/phase55/eval/dev-cases.json": "sha256:177b11040fb72739d725945595429972a9e3ce3ac28af14fe69dea135101214a",
     "examples/phase55/eval/heldout-cases.json": "sha256:462e8a0d3bf7e3fa9827918c58a8aa1291ca76a96c7b5d270934ec99ddd1bf68",
-    "examples/phase55/eval/heldout-v2-cases.json": "sha256:08eca915cf7a30a96d8cd1d1f4ef89bf8098eb9d099d7f9b366b494c33d2a12b"
+    "examples/phase55/eval/heldout-v2-cases.json": "sha256:08eca915cf7a30a96d8cd1d1f4ef89bf8098eb9d099d7f9b366b494c33d2a12b",
+    "examples/phase55/eval/phase6-adversarial-cases.json": "sha256:2ee46c970d708e8d4c12935fe266215588277679b6e3913bfc9d9d2fc68ff0d4",
+    "examples/phase55/eval/phase6-heldout-cases.json": "sha256:928f941c4232d11694f0c00d18c1539da48ba74df5fdd910f2cc47be2553cc8b"
   },
   "base_commit": "2ec257afaf2b05c13e04d543093ba39fe1c4f1eb",
   "created": {

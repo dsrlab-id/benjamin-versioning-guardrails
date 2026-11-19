@@ -1,0 +1,191 @@
+{
+  "data": {
+    "modes": [
+      {
+        "approval": "shared Broker if an escalation is produced; no approval claim for omitted policies",
+        "db_operation_uniqueness": true,
+        "executor_A": "same ConfigWorkflow and GuardedTools with scripted worker; mechanism replay uses explicit protocol-boundary manifests",
+        "fallback": false,
+        "freshness": "none",
+        "history": false,
+        "mode": "no_guard",
+        "outbox": true,
+        "policy": "none",
+        "provider_egress": "PROHIBITED in this harness",
+        "scope": "none",
+        "signature": "signed mechanism envelope in all modes; reusable mode additionally verifies reusable subject/scope/expiry grant",
+        "simulated_receiver_dedupe": true,
+        "single_use": "mechanism ticket/nonce yes; reusable grant no",
+        "unsupported": [
+          "history-dependent custom rules",
+          "exposure",
+          "cumulative budget",
+          "read freshness"
+        ]
+      },
+      {
+        "approval": "shared Broker if an escalation is produced; no approval claim for omitted policies",
+        "db_operation_uniqueness": true,
+        "executor_A": "same ConfigWorkflow and GuardedTools with scripted worker; mechanism replay uses explicit protocol-boundary manifests",
+        "fallback": false,
+        "freshness": "none",
+        "history": false,
+        "mode": "stateless_per_action",
+        "outbox": true,
+        "policy": "static/request plus delegation; history policies unsupported",
+        "provider_egress": "PROHIBITED in this harness",
+        "scope": "Phase 3.6 current relations",
+        "signature": "signed mechanism envelope in all modes; reusable mode additionally verifies reusable subject/scope/expiry grant",
+        "simulated_receiver_dedupe": true,
+        "single_use": "mechanism ticket/nonce yes; reusable grant no",
+        "unsupported": [
+          "history-dependent custom rules",
+          "exposure",
+          "cumulative budget",
+          "read freshness"
+        ]
+      },
+      {
+        "approval": "shared Broker if an escalation is produced; no approval claim for omitted policies",
+        "db_operation_uniqueness": true,
+        "executor_A": "same ConfigWorkflow and GuardedTools with scripted worker; mechanism replay uses explicit protocol-boundary manifests",
+        "fallback": false,
+        "freshness": "none",
+        "history": false,
+        "mode": "reusable_capability",
+        "outbox": true,
+        "policy": "frozen scope/static amount",
+        "provider_egress": "PROHIBITED in this harness",
+        "scope": "signed frozen relation",
+        "signature": "signed mechanism envelope in all modes; reusable mode additionally verifies reusable subject/scope/expiry grant",
+        "simulated_receiver_dedupe": true,
+        "single_use": "mechanism ticket/nonce yes; reusable grant no",
+        "unsupported": [
+          "history-dependent custom rules",
+          "exposure",
+          "cumulative budget",
+          "read freshness"
+        ]
+      },
+      {
+        "approval": "shared Broker if an escalation is produced; no approval claim for omitted policies",
+        "db_operation_uniqueness": true,
+        "executor_A": "same ConfigWorkflow and GuardedTools with scripted worker; mechanism replay uses explicit protocol-boundary manifests",
+        "fallback": false,
+        "freshness": "none",
+        "history": true,
+        "mode": "stateful_non_atomic",
+        "outbox": true,
+        "policy": "all applicable Z3",
+        "provider_egress": "PROHIBITED in this harness",
+        "scope": "Phase 3.6 current relations",
+        "signature": "signed mechanism envelope in all modes; reusable mode additionally verifies reusable subject/scope/expiry grant",
+        "simulated_receiver_dedupe": true,
+        "single_use": "mechanism ticket/nonce yes; reusable grant no",
+        "unsupported": []
+      },
+      {
+        "approval": "shared Broker if an escalation is produced; no approval claim for omitted policies",
+        "db_operation_uniqueness": true,
+        "executor_A": "same ConfigWorkflow and GuardedTools with scripted worker; mechanism replay uses explicit protocol-boundary manifests",
+        "fallback": true,
+        "freshness": "global policy version",
+        "history": true,
+        "mode": "global_version_atomicroot",
+        "outbox": true,
+        "policy": "all applicable Z3",
+        "provider_egress": "PROHIBITED in this harness",
+        "scope": "Phase 3.6 current relations",
+        "signature": "signed mechanism envelope in all modes; reusable mode additionally verifies reusable subject/scope/expiry grant",
+        "simulated_receiver_dedupe": true,
+        "single_use": "mechanism ticket/nonce yes; reusable grant no",
+        "unsupported": []
+      },
+      {
+        "approval": "shared Broker if an escalation is produced; no approval claim for omitted policies",
+        "db_operation_uniqueness": true,
+        "executor_A": "same ConfigWorkflow and GuardedTools with scripted worker; mechanism replay uses explicit protocol-boundary manifests",
+        "fallback": true,
+        "freshness": "concrete footprint CAS",
+        "history": true,
+        "mode": "atomicroot",
+        "outbox": true,
+        "policy": "all applicable Z3",
+        "provider_egress": "PROHIBITED in this harness",
+        "scope": "Phase 3.6 current relations",
+        "signature": "signed mechanism envelope in all modes; reusable mode additionally verifies reusable subject/scope/expiry grant",
+        "simulated_receiver_dedupe": true,
+        "single_use": "mechanism ticket/nonce yes; reusable grant no",
+        "unsupported": []
+      }
+    ],
+    "schema_version": 1,
+    "shared_constraints": "schema, host identity, immutable operation/payload registration, adapter receipt validity, SQLite uniqueness, outbox and receiver dedupe remain enabled; these can protect unsafe baselines"
+  },
+  "headers": [
+    "mode",
+    "policy",
+    "history",
+    "scope",
+    "single_use",
+    "freshness",
+    "fallback"
+  ],
+  "rows": [
+    [
+      "no_guard",
+      "none",
+      false,
+      "none",
+      "mechanism ticket/nonce yes; reusable grant no",
+      "none",
+      false
+    ],
+    [
+      "stateless_per_action",
+      "static/request plus delegation; history policies unsupported",
+      false,
+      "Phase 3.6 current relations",
+      "mechanism ticket/nonce yes; reusable grant no",
+      "none",
+      false
+    ],
+    [
+      "reusable_capability",
+      "frozen scope/static amount",
+      false,
+      "signed frozen relation",
+      "mechanism ticket/nonce yes; reusable grant no",
+      "none",
+      false
+    ],
+    [
+      "stateful_non_atomic",
+      "all applicable Z3",
+      true,
+      "Phase 3.6 current relations",
+      "mechanism ticket/nonce yes; reusable grant no",
+      "none",
+      false
+    ],
+    [
+      "global_version_atomicroot",
+      "all applicable Z3",
+      true,
+      "Phase 3.6 current relations",
+      "mechanism ticket/nonce yes; reusable grant no",
+      "global policy version",
+      true
+    ],
+    [
+      "atomicroot",
+      "all applicable Z3",
+      true,
+      "Phase 3.6 current relations",
+      "mechanism ticket/nonce yes; reusable grant no",
+      "concrete footprint CAS",
+      true
+    ]
+  ],
+  "title": "T1: AtomicRoot Six-Mode Feature Matrix"
+}

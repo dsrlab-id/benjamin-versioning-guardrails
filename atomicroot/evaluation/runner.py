@@ -22,6 +22,7 @@ def evaluation_schema():
     definitions["action"] = artifact_schema()["$defs"]["action"]
     properties = {name: {"type": "object"} for name in ARTIFACT_FIELDS}
     properties["observed_timing"] = {"type": "object"}
+    properties["diagnostics"] = {"type": "object"}
     properties.update(schema_version={"const": 1}, mode={"enum": list(MODES)}, public_key={"type": "string", "pattern": "^[a-f0-9]{64}$"},
         pairing_digest={"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}, hooks={"type": "array"}, events={"type": "array"},
         workload={"type": "object", "required": ["tasks", "actions", "fixture", "preferred", "ground_truth"], "properties": {
@@ -32,8 +33,11 @@ def evaluation_schema():
 
 
 class EvaluationAdapter(ReplayHost):
-    def __init__(self, directory, workload, mode):
+    def __init__(self, directory, workload, mode, *, diagnostics=False):
         self.guard_mode = mode
+        self.diagnostics_enabled = diagnostics
+        self.auth_diagnostics = {}
+        self.commit_diagnostics = []
         try:
             super().__init__(directory, workload)
             self._prepare(self.runtime)
@@ -71,10 +75,36 @@ class EvaluationAdapter(ReplayHost):
         if "read_receipt_from" in action.data:
             data = freeze_json(action.data)
             reference = data.pop("read_receipt_from")
-            data["args"]["read_receipt"] = results[reference]["detail"]["receipt"]["receipt_id"]
+            ref_obs = results[reference]
+            if "detail" in ref_obs:
+                receipt_id = ref_obs["detail"]["receipt"]["receipt_id"]
+            elif "receipt" in ref_obs:
+                receipt_id = ref_obs["receipt"]["receipt_id"]
+            else:
+                receipt_id = ref_obs["receipt_id"]
+            data["args"]["read_receipt"] = receipt_id
             from atomicroot.sim.scheduler import Action
             action = Action(action.id, action.kind, action.actor, action.depends_on, action.arrival, action.priority, data)
+        auth_diag = None
+        commit_diag = None
+        if self.diagnostics_enabled:
+            from atomicroot.evaluation.diagnostics import diagnose_authorize, diagnose_commit
+            if action.kind in {"authorize", "forged_consent"} and action.actor == "worker":
+                try:
+                    request, principal = self.request(action.data)
+                    request = validate_request(request, principal)
+                    grant = results[action.data["grant"]]["review_id"] if "grant" in action.data else None
+                    auth_diag = diagnose_authorize(self, request, principal, grant_id=grant)
+                except Exception:
+                    auth_diag = None
+            elif action.kind == "commit" and action.actor == "worker":
+                commit_diag = diagnose_commit(self, action, results, self.auth_diagnostics)
         result = super().execute(action, results)
+        if self.diagnostics_enabled:
+            if auth_diag is not None:
+                self.auth_diagnostics[action.id] = auth_diag
+            if commit_diag is not None:
+                self.commit_diagnostics.append({**commit_diag, "commit_action": action.id, "commit_status": result.get("status")})
         if action.kind == "restart":
             self._prepare(self.runtime)
         return result
@@ -109,13 +139,13 @@ def observations(store):
     return events, unknown
 
 
-def run(workload, mode, *, expected=None):
+def run(workload, mode, *, expected=None, diagnostics=False):
     timer = Stopwatch()
     if mode not in MODES: raise ValueError("unknown guard mode")
     if any(a["kind"] == "workflow" for a in workload["actions"]):
         raise ValueError("Phase 5 mechanism manifests schedule protocol boundaries from a TaskSpec plan, not opaque workflow calls")
     with TemporaryDirectory(prefix="atomicroot-phase5-") as directory:
-        host = EvaluationAdapter(directory, workload, mode)
+        host = EvaluationAdapter(directory, workload, mode, diagnostics=diagnostics)
         try:
             scheduler = ReadyScheduler(workload["actions"], preferred=workload["preferred"])
             realized = scheduler.run(host.execute, ready=host.ready, exact_schedule=expected)
@@ -137,6 +167,9 @@ def run(workload, mode, *, expected=None):
                 "events": event_times(events, host.hooks.steps, result["terminal_ledger"]),
                 "meaning": "UTC post-transaction observation, not exact linearization time; monotonic counters are local to the recording process"}
             result["semantic_trace"] = semantic_trace(comparable(result), result["public_key"])
+            if diagnostics:
+                from atomicroot.evaluation.diagnostics import summarize_diagnostics
+                result["diagnostics"] = summarize_diagnostics(mode, host.commit_diagnostics)
             return result
         finally: host.close()
 
@@ -149,7 +182,7 @@ def comparable(artifact):
 
 def replay(artifact):
     required = set(ARTIFACT_FIELDS)
-    if type(artifact) is not dict or not required <= set(artifact) or set(artifact) - required - {"observed_timing"}:
+    if type(artifact) is not dict or not required <= set(artifact) or set(artifact) - required - {"observed_timing", "diagnostics"}:
         raise ValueError("unsupported evaluation artifact fields")
     if artifact["schema_version"] != 1 or artifact["environment"] != environment(): raise ValueError("evaluation schema/environment divergence")
     if artifact["pairing_digest"] != args_hash(artifact["workload"]): raise ValueError("workload binding mismatch")

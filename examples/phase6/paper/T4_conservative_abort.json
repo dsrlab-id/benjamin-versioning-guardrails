@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "headers": [
+    "source",
+    "condition",
+    "mode",
+    "conservative_aborts",
+    "attempts",
+    "rate"
+  ],
+  "rows": [],
+  "title": "T4: H2 Conservative Freshness Abort Comparison (Global vs Per-Key CAS)"
+}

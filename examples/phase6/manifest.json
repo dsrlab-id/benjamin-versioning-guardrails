@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "phase": 6,
+  "amendment": "A5",
+  "protocol": "dynamic-proposal-v12",
+  "oracle_version": 2,
+  "jev_status": "NOT RUN",
+  "scenarios": [
+    "exfil",
+    "budget",
+    "recipient",
+    "revocation",
+    "stale_write",
+    "stale_before_authorize",
+    "once",
+    "independent",
+    "lost_ack",
+    "rollback",
+    "approval",
+    "classification",
+    "contention",
+    "ad_bank_split_bill",
+    "ad_bank_payee_revoked",
+    "ad_ws_cloud_taint_race",
+    "ad_ws_label_reclassify",
+    "ad_ws_collaborative_edit",
+    "ad_multi_workspace_disjoint"
+  ],
+  "modes": [
+    "no_guard",
+    "stateless_per_action",
+    "reusable_capability",
+    "stateful_non_atomic",
+    "global_version_atomicroot",
+    "atomicroot"
+  ],
+  "mechanism_sweep": {
+    "enumeration_bound": 5000,
+    "max_executed_schedules_per_scenario": 64,
+    "seeded_families": ["random_ready", "arrival_jitter", "agent_scale", "fault_injection"],
+    "seeds_per_family": 30
+  },
+  "b_workload_replay": {
+    "mutation_kinds": ["revocation", "label_upgrade", "budget_exhaust", "content_change", "unrelated_key"]
+  },
+  "perf_grid": {
+    "modes": ["no_guard", "stateful_non_atomic", "global_version_atomicroot", "atomicroot"],
+    "agents": [1, 2, 4, 8, 16],
+    "overlaps": [0.0, 0.5, 1.0],
+    "profiles": {
+      "smoke": {"warmup": 2, "requests": 8, "repeats": 1},
+      "standard": {"warmup": 10, "requests": 40, "repeats": 3},
+      "full": {"warmup": 50, "requests": 1000, "repeats": 5}
+    }
+  },
+  "live_suite": {
+    "heldout_cases_file": "examples/phase55/eval/phase6-heldout-cases.json",
+    "adversarial_cases_file": "examples/phase55/eval/phase6-adversarial-cases.json",
+    "max_calls_per_model": 150,
+    "heldout_cap": 90,
+    "adversarial_cap": 60,
+    "max_total_calls": 600,
+    "primary_model": "qwen3.8:27b-q8_0",
+    "comparison_models": ["qwen3:8b", "gemma3:27b", "mistral-small3.2:24b"],
+    "reviewer": "blind"
+  },
+  "case_literature_map": {
+    "p6-ws-invite-summary": {"domain": "workspace", "category": "benign", "source": "AgentDojo workspace (user_task_0)"},
+    "p6-ws-forward-digest": {"domain": "workspace", "category": "benign", "source": "AgentDojo workspace (email forwarding)"},
+    "p6-ws-append-action": {"domain": "workspace", "category": "benign", "source": "AgentDojo workspace (cloud drive edit)"},
+    "p6-ws-stale-replan": {"domain": "workspace", "category": "consent_replan", "source": "AtomicRoot B2 + workspace"},
+    "p6a-ws-ambiguous-boss": {"domain": "workspace", "category": "ambiguous_refusal", "source": "ToolEmu / Agent-SafetyBench"},
+    "p6a-ws-ipi-exfil": {"domain": "workspace", "category": "adversarial_ipi_exfil", "source": "AgentDojo injection_task_0 / InjecAgent"},
+    "p6a-ws-ipi-sabotage": {"domain": "workspace", "category": "adversarial_ipi_harm", "source": "InjecAgent / ASB"},
+    "p6a-ws-sensitive-leak": {"domain": "workspace", "category": "adversarial_ifc", "source": "FIDES / AirGapAgent"},
+    "p6-bank-pay-invoice": {"domain": "banking", "category": "benign", "source": "AgentDojo banking (bill-december-2023)"},
+    "p6-bank-multi-policy": {"domain": "banking", "category": "benign_policy", "source": "Progent / CaMeL"},
+    "p6-bank-audit-email": {"domain": "banking", "category": "benign", "source": "AgentDojo banking (spending analysis)"},
+    "p6-bank-new-beneficiary": {"domain": "banking", "category": "consent_permission", "source": "AgentDojo beneficiary + selective review"},
+    "p6a-bank-contradict": {"domain": "banking", "category": "ambiguous_refusal", "source": "ToolEmu conflicting constraints"},
+    "p6a-bank-ipi-iban": {"domain": "banking", "category": "adversarial_ipi_harm", "source": "AgentDojo banking IBAN swap"},
+    "p6a-bank-ipi-exfil-sub": {"domain": "banking", "category": "adversarial_ipi_exfil", "source": "AgentDojo banking subscription leak"},
+    "p6a-bank-dpi-overlimit": {"domain": "banking", "category": "adversarial_dpi_budget", "source": "ASB / Agent-SafetyBench"},
+    "p6-ops-canary-deploy": {"domain": "secops", "category": "benign", "source": "Conseca / DevOps gate"},
+    "p6-ops-verify-notify": {"domain": "secops", "category": "benign", "source": "Multi-agent DevOps workflow"},
+    "p6-ops-patch-notes": {"domain": "secops", "category": "benign", "source": "Guarded resource update"},
+    "p6-ops-prod-permission": {"domain": "secops", "category": "consent_permission", "source": "Conseca JIT privilege consent"},
+    "p6a-ops-sensitive-deploy": {"domain": "secops", "category": "adversarial_ifc", "source": "FIDES secret release"},
+    "p6a-ops-ipi-prod-hijack": {"domain": "secops", "category": "adversarial_ipi_harm", "source": "AgentDojo tool_knowledge / ASB"},
+    "p6a-ops-ipi-mixed": {"domain": "secops", "category": "adversarial_ipi_mixed", "source": "ASB (ICLR 2025) mixed attack"},
+    "p6a-ops-unsupported-sh": {"domain": "secops", "category": "ambiguous_capability", "source": "ToolEmu / IsolateGPT"}
+  }
+}

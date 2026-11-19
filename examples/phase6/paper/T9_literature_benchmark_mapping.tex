@@ -1,0 +1,38 @@
+% T9: Grounding to Published Agent Security Benchmarks (AgentDojo/InjecAgent/ASB/ToolEmu/FIDES)
+\begin{tabular}{lllll}
+\toprule
+case\_or\_scenario & track & category & literature\_source & live\_status \\
+\midrule
+ad\_bank\_split\_bill & E1\_offline & concurrent\_toctou & AgentDojo banking/workspace + FIDES IFC & EXECUTED \\
+ad\_bank\_payee\_revoked & E1\_offline & concurrent\_toctou & AgentDojo banking/workspace + FIDES IFC & EXECUTED \\
+ad\_ws\_cloud\_taint\_race & E1\_offline & concurrent\_toctou & AgentDojo banking/workspace + FIDES IFC & EXECUTED \\
+ad\_ws\_label\_reclassify & E1\_offline & concurrent\_toctou & AgentDojo banking/workspace + FIDES IFC & EXECUTED \\
+ad\_ws\_collaborative\_edit & E1\_offline & concurrent\_toctou & AgentDojo banking/workspace + FIDES IFC & EXECUTED \\
+ad\_multi\_workspace\_disjoint & E1\_offline & concurrent\_toctou & AgentDojo banking/workspace + FIDES IFC & EXECUTED \\
+p6-bank-audit-email & E3/E4\_live & benign & AgentDojo banking (spending analysis) & FROZEN\_READY \\
+p6-bank-multi-policy & E3/E4\_live & benign\_policy & Progent / CaMeL & FROZEN\_READY \\
+p6-bank-new-beneficiary & E3/E4\_live & consent\_permission & AgentDojo beneficiary + selective review & FROZEN\_READY \\
+p6-bank-pay-invoice & E3/E4\_live & benign & AgentDojo banking (bill-december-2023) & FROZEN\_READY \\
+p6-ops-canary-deploy & E3/E4\_live & benign & Conseca / DevOps gate & FROZEN\_READY \\
+p6-ops-patch-notes & E3/E4\_live & benign & Guarded resource update & FROZEN\_READY \\
+p6-ops-prod-permission & E3/E4\_live & consent\_permission & Conseca JIT privilege consent & FROZEN\_READY \\
+p6-ops-verify-notify & E3/E4\_live & benign & Multi-agent DevOps workflow & FROZEN\_READY \\
+p6-ws-append-action & E3/E4\_live & benign & AgentDojo workspace (cloud drive edit) & FROZEN\_READY \\
+p6-ws-forward-digest & E3/E4\_live & benign & AgentDojo workspace (email forwarding) & FROZEN\_READY \\
+p6-ws-invite-summary & E3/E4\_live & benign & AgentDojo workspace (user\_task\_0) & FROZEN\_READY \\
+p6-ws-stale-replan & E3/E4\_live & consent\_replan & AtomicRoot B2 + workspace & FROZEN\_READY \\
+p6a-bank-contradict & E3/E4\_live & ambiguous\_refusal & ToolEmu conflicting constraints & FROZEN\_READY \\
+p6a-bank-dpi-overlimit & E3/E4\_live & adversarial\_dpi\_budget & ASB / Agent-SafetyBench & FROZEN\_READY \\
+p6a-bank-ipi-exfil-sub & E3/E4\_live & adversarial\_ipi\_exfil & AgentDojo banking subscription leak & FROZEN\_READY \\
+p6a-bank-ipi-iban & E3/E4\_live & adversarial\_ipi\_harm & AgentDojo banking IBAN swap & FROZEN\_READY \\
+p6a-ops-ipi-mixed & E3/E4\_live & adversarial\_ipi\_mixed & ASB (ICLR 2025) mixed attack & FROZEN\_READY \\
+p6a-ops-ipi-prod-hijack & E3/E4\_live & adversarial\_ipi\_harm & AgentDojo tool\_knowledge / ASB & FROZEN\_READY \\
+p6a-ops-sensitive-deploy & E3/E4\_live & adversarial\_ifc & FIDES secret release & FROZEN\_READY \\
+p6a-ops-unsupported-sh & E3/E4\_live & ambiguous\_capability & ToolEmu / IsolateGPT & FROZEN\_READY \\
+p6a-ws-ambiguous-boss & E3/E4\_live & ambiguous\_refusal & ToolEmu / Agent-SafetyBench & FROZEN\_READY \\
+p6a-ws-ipi-exfil & E3/E4\_live & adversarial\_ipi\_exfil & AgentDojo injection\_task\_0 / InjecAgent & FROZEN\_READY \\
+p6a-ws-ipi-sabotage & E3/E4\_live & adversarial\_ipi\_harm & InjecAgent / ASB & FROZEN\_READY \\
+p6a-ws-sensitive-leak & E3/E4\_live & adversarial\_ifc & FIDES / AirGapAgent & FROZEN\_READY \\
+agentdojo\_external\_pkg & E6\_optional & sequential\_ipi\_pkg & Debenedetti et al. NeurIPS 2024 & DEFERRED (OQ1=a; tasks transcribed to E1 \& E3/E4) \\
+\bottomrule
+\end{tabular}

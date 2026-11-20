@@ -10,6 +10,6 @@
 | protocol | dynamic-proposal-v12 |
 | jev_status | NOT RUN |
 | dependencies | {"PyNaCl": "1.6.2", "langgraph": "1.2.12", "langgraph-checkpoint-sqlite": "3.1.1", "z3-solver": "5.1.0.0"} |
-| e1_mechanism_git_head | N/A |
-| e2_perf_git_head | N/A |
-| e5_security_git_head | N/A |
+| e1_mechanism_git_head | 818bf3d3460bd2f0c4a7f3f97a7906ef93728ff1 |
+| e2_perf_git_head | 42f4ccedf3485fb4b0f8131dc210f54c68971559 |
+| e5_security_git_head | 818bf3d3460bd2f0c4a7f3f97a7906ef93728ff1 |

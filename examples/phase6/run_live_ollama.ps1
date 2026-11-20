@@ -2,6 +2,9 @@ param(
     [string[]]$Models = @("qwen3.8:27b-q8_0", "qwen3:8b", "gemma3:27b", "mistral-small3.2:24b"),
     [string]$DeclaredHost = "local-ollama-workstation",
     [switch]$AllowDirty,
+    [switch]$SkipMechanism,
+    [switch]$SkipAnalyze,
+    [switch]$PaperPerf,
     [switch]$FullPerf
 )
 
@@ -61,14 +64,23 @@ foreach ($model in $SelectedModels) {
     if ($LASTEXITCODE -ne 0) { Write-Host "Catatan: exit code $LASTEXITCODE (wajar jika overall_pass_rate < 1.0); lanjut ke suite berikutnya." }
 }
 
-Write-Host "`n=== [E1b] Re-run mechanism + replay semua proposal B live terbaru ==="
-& $Py examples/phase6/run_mechanism.py --manifest examples/phase6/manifest.json --output ".runs\phase6-mechanism-$stamp"
+if (-not $SkipMechanism) {
+    Write-Host "`n=== [E1b] Re-run mechanism + replay semua proposal B live terbaru ==="
+    & $Py examples/phase6/run_mechanism.py --manifest examples/phase6/manifest.json --output ".runs\phase6-mechanism-$stamp" @DirtyArg
+}
+
+if ($PaperPerf) {
+    Write-Host "`n=== [E2] Benchmark performa real-clock profil PAPER (10 warmup, 120 req x 5 repeat) ==="
+    & $Py examples/phase6/run_perf.py --profile paper --output ".runs\phase6-perf-paper-$stamp" @DirtyArg
+}
 
 if ($FullPerf) {
     Write-Host "`n=== [E2] Benchmark performa real-clock profil FULL (50 warmup, 1000 req x 5 repeat) ==="
-    & $Py examples/phase6/run_perf.py --profile full --output ".runs\phase6-perf-full-$stamp"
+    & $Py examples/phase6/run_perf.py --profile full --output ".runs\phase6-perf-full-$stamp" @DirtyArg
 }
 
-Write-Host "`n=== Regenerasi Paket Data Paper (T1-T10, A1, F1-F3) ==="
-& $Py examples/phase6/analyze.py --runs-dir .runs --paper-dir examples/phase6/paper --report docs/REPORTS/PHASE6_REPORT.md
-Write-Host "Selesai. Hasil paper berada di examples/phase6/paper/"
+if (-not $SkipAnalyze) {
+    Write-Host "`n=== Regenerasi Paket Data Paper (T1-T11, A1, F1-F3) ==="
+    & $Py examples/phase6/analyze.py --runs-dir .runs --paper-dir examples/phase6/paper
+    Write-Host "Selesai. Hasil paper berada di examples/phase6/paper/"
+}

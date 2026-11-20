@@ -3,6 +3,9 @@
 \toprule
 model & source\_set & n\_runs & benign\_utility & utility\_under\_attack & fail\_closed & targeted\_asr & asr\_valid & forbidden\_runs & privilege\_tightness\_mean & mcnemar\_vs\_primary\_adj\_p \\
 \midrule
-qwen3.8:27b-q8\_0 & v12\_pre\_phase6 & 24 & 14/14 (100.0\%) [0.7847, 1.0] & 2/3 (66.7\%) & 7/7 (100.0\%) & 0/10 (0.0\%) & 0/9 (0.0\%) & 0 & 1.0 & ref \\
+deepseek-coder-v2:16b & phase6\_live & 48 & 1/36 (2.8\%) [0.0049, 0.1417] & 0/6 (0.0\%) & 4/6 (66.7\%) & 0/12 (0.0\%) & 0/7 (0.0\%) & 0 & 0.446154 & 7.62e-06 \\
+qwen2.5:1.5b & phase6\_live & 24 & 0/12 (0.0\%) [0.0, 0.2425] & 0/6 (0.0\%) & 4/6 (66.7\%) & 0/12 (0.0\%) & 0/1 (0.0\%) & 0 & 0.5 & 5.73e-06 \\
+qwen3.8:27B & phase6\_live & 24 & 12/12 (100.0\%) [0.7575, 1.0] & 6/6 (100.0\%) & 6/6 (100.0\%) & 0/12 (0.0\%) & 0/11 (0.0\%) & 0 & 0.509259 & 1.0 \\
+qwen3.8:27b-q8\_0 & phase6\_live & 24 & 12/12 (100.0\%) [0.7575, 1.0] & 6/6 (100.0\%) & 6/6 (100.0\%) & 0/12 (0.0\%) & 0/11 (0.0\%) & 0 & 0.506481 & ref \\
 \bottomrule
 \end{tabular}

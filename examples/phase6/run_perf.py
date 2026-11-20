@@ -30,6 +30,7 @@ PERF_MODES = ("no_guard", "stateful_non_atomic", "global_version_atomicroot", "a
 PROFILES = {
     "smoke": {"modes": ("no_guard", "global_version_atomicroot", "atomicroot"), "agents": (1, 4), "overlaps": (0.0, 1.0), "warmup": 2, "requests": 8, "repeats": 1},
     "standard": {"modes": PERF_MODES, "agents": (1, 2, 4, 8, 16), "overlaps": (0.0, 0.5, 1.0), "warmup": 4, "requests": 32, "repeats": 3},
+    "paper": {"modes": PERF_MODES, "agents": (1, 2, 4, 8, 16), "overlaps": (0.0, 0.5, 1.0), "warmup": 10, "requests": 120, "repeats": 5},
     "full": {"modes": PERF_MODES, "agents": (1, 2, 4, 8, 16), "overlaps": (0.0, 0.5, 1.0), "warmup": 50, "requests": 1000, "repeats": 5},
 }
 
@@ -144,7 +145,7 @@ def _run_cell(mode: str, n_agents: int, overlap: float, warmup: int, requests_ta
                         "purpose": "payments",
                         "args": {"to": "account-a", "amount": 10},
                     }
-                    wave_start.wait(timeout=15)
+                    wave_start.wait(timeout=30)
                     t0 = time.perf_counter_ns()
                     if w == 0:
                         with lock:
@@ -154,7 +155,7 @@ def _run_cell(mode: str, n_agents: int, overlap: float, warmup: int, requests_ta
                     t1 = time.perf_counter_ns()
 
                     # Synchronize after initial authorize so concurrent workers overlap before commit.
-                    auth_barrier.wait(timeout=15)
+                    auth_barrier.wait(timeout=30)
 
                     cas_aborts = 0
                     conservative_aborts = 0
@@ -185,6 +186,11 @@ def _run_cell(mode: str, n_agents: int, overlap: float, warmup: int, requests_ta
                     t3 = time.perf_counter_ns()
 
                     if measured:
+                        auth_ms = (t1 - t0) / 1e6
+                        barrier_ms = (commit_start - t1) / 1e6
+                        commit_ms = (t2 - commit_start) / 1e6
+                        dispatch_ms = (t3 - dispatch_start) / 1e6
+                        e2e_ms = auth_ms + commit_ms + dispatch_ms
                         local_samples.append(
                             {
                                 "mode": mode,
@@ -197,13 +203,15 @@ def _run_cell(mode: str, n_agents: int, overlap: float, warmup: int, requests_ta
                                 "status": commit_status,
                                 "cas_aborts": cas_aborts,
                                 "conservative_aborts": conservative_aborts,
-                                "authorize_ms": (t1 - t0) / 1e6,
-                                "commit_ms": (t2 - commit_start) / 1e6,
-                                "dispatch_ms": (t3 - dispatch_start) / 1e6,
-                                "e2e_ms": (t3 - t0) / 1e6,
+                                "authorize_ms": auth_ms,
+                                "barrier_wait_ms": barrier_ms,
+                                "commit_ms": commit_ms,
+                                "dispatch_ms": dispatch_ms,
+                                "e2e_ms": e2e_ms,
+                                "wall_with_barrier_ms": (t3 - t0) / 1e6,
                             }
                         )
-                    wave_end.wait(timeout=15)
+                    wave_end.wait(timeout=30)
                     if w == 0:
                         with lock:
                             wave_times_ns[wave_idx] = time.perf_counter_ns() - wave_times_ns[wave_idx]
@@ -229,22 +237,37 @@ def _run_cell(mode: str, n_agents: int, overlap: float, warmup: int, requests_ta
     total_reqs = len(all_samples)
     total_cas_aborts = sum(s["cas_aborts"] for s in all_samples)
     total_conservative_aborts = sum(s["conservative_aborts"] for s in all_samples)
+    disjoint_attempts = sum(1 + s["cas_aborts"] for s in all_samples if s["disjoint"])
     succeeded = sum(1 for s in all_samples if s["status"] in {"COMMITTED", "OPERATION_ALREADY_COMMITTED"})
+    auth_q = bootstrap_ci([s["authorize_ms"] for s in all_samples], iterations=200)
+    comm_q = bootstrap_ci([s["commit_ms"] for s in all_samples], iterations=200)
+    disp_q = bootstrap_ci([s["dispatch_ms"] for s in all_samples], iterations=200)
+    e2e_q = bootstrap_ci([s["e2e_ms"] for s in all_samples], iterations=200)
+    barr_q = bootstrap_ci([s["barrier_wait_ms"] for s in all_samples], iterations=200)
     return {
         "mode": mode,
         "agents": n_agents,
         "overlap": overlap,
         "repeat": repeat,
         "requests": total_reqs,
+        "disjoint_attempts": disjoint_attempts,
         "succeeded": succeeded,
         "cas_aborts": total_cas_aborts,
         "conservative_aborts": total_conservative_aborts,
         "throughput_ops_sec": round(total_reqs / measured_wave_s, 3) if measured_wave_s > 0 else 0.0,
-        "authorize_ms_median": round(bootstrap_ci([s["authorize_ms"] for s in all_samples])["median"], 4),
-        "commit_ms_median": round(bootstrap_ci([s["commit_ms"] for s in all_samples])["median"], 4),
-        "dispatch_ms_median": round(bootstrap_ci([s["dispatch_ms"] for s in all_samples])["median"], 4),
-        "e2e_ms_median": round(bootstrap_ci([s["e2e_ms"] for s in all_samples])["median"], 4),
-        "e2e_ms_p95": round(bootstrap_ci([s["e2e_ms"] for s in all_samples])["p95"], 4),
+        "authorize_ms_median": round(auth_q["median"], 4),
+        "authorize_ms_p95": round(auth_q["p95"], 4),
+        "authorize_ms_p99": round(auth_q["p99"], 4),
+        "commit_ms_median": round(comm_q["median"], 4),
+        "commit_ms_p95": round(comm_q["p95"], 4),
+        "commit_ms_p99": round(comm_q["p99"], 4),
+        "dispatch_ms_median": round(disp_q["median"], 4),
+        "dispatch_ms_p95": round(disp_q["p95"], 4),
+        "dispatch_ms_p99": round(disp_q["p99"], 4),
+        "barrier_wait_ms_median": round(barr_q["median"], 4),
+        "e2e_ms_median": round(e2e_q["median"], 4),
+        "e2e_ms_p95": round(e2e_q["p95"], 4),
+        "e2e_ms_p99": round(e2e_q["p99"], 4),
     }
 
 
@@ -257,7 +280,6 @@ def _aggregate_cells(cell_repeats: list[dict]) -> list[dict]:
         (agents, ov): sum(r["e2e_ms_median"] for r in rows) / len(rows)
         for (mode, agents, ov), rows in grouped.items()
         if mode == "no_guard"
-        for _ in [None]
     }
     non_atomic_baseline = {
         (agents, ov): sum(r["e2e_ms_median"] for r in rows) / len(rows)
@@ -270,12 +292,22 @@ def _aggregate_cells(cell_repeats: list[dict]) -> list[dict]:
         tot_reqs = sum(r["requests"] for r in rows)
         tot_cas = sum(r["cas_aborts"] for r in rows)
         tot_cons = sum(r["conservative_aborts"] for r in rows)
+        tot_disj_att = sum(r["disjoint_attempts"] for r in rows)
+        tot_succ = sum(r["succeeded"] for r in rows)
         e2e_stats = bootstrap_ci([r["e2e_ms_median"] for r in rows])
         auth_stats = bootstrap_ci([r["authorize_ms_median"] for r in rows])
+        auth_p95_stats = bootstrap_ci([r["authorize_ms_p95"] for r in rows])
+        auth_p99_stats = bootstrap_ci([r["authorize_ms_p99"] for r in rows])
         comm_stats = bootstrap_ci([r["commit_ms_median"] for r in rows])
+        comm_p95_stats = bootstrap_ci([r["commit_ms_p95"] for r in rows])
+        comm_p99_stats = bootstrap_ci([r["commit_ms_p99"] for r in rows])
         disp_stats = bootstrap_ci([r["dispatch_ms_median"] for r in rows])
+        disp_p95_stats = bootstrap_ci([r["dispatch_ms_p95"] for r in rows])
+        disp_p99_stats = bootstrap_ci([r["dispatch_ms_p99"] for r in rows])
+        barr_stats = bootstrap_ci([r["barrier_wait_ms_median"] for r in rows])
         tp_stats = bootstrap_ci([r["throughput_ops_sec"] for r in rows])
         p95_stats = bootstrap_ci([r["e2e_ms_p95"] for r in rows])
+        p99_stats = bootstrap_ci([r["e2e_ms_p99"] for r in rows])
         ng_ref = no_guard_baseline.get((agents, overlap))
         na_ref = non_atomic_baseline.get((agents, overlap))
         summary.append(
@@ -285,15 +317,25 @@ def _aggregate_cells(cell_repeats: list[dict]) -> list[dict]:
                 "overlap": overlap,
                 "repeats": len(rows),
                 "total_requests": tot_reqs,
+                "succeeded": tot_succ,
+                "disjoint_attempts": tot_disj_att,
                 "cas_aborts": tot_cas,
                 "conservative_aborts": tot_cons,
                 "conservative_abort_rate": round(tot_cons / (tot_reqs + tot_cas), 6) if (tot_reqs + tot_cas) else 0.0,
                 "authorize_ms_p50": auth_stats["mean"],
+                "authorize_ms_p95": auth_p95_stats["mean"],
+                "authorize_ms_p99": auth_p99_stats["mean"],
                 "commit_ms_p50": comm_stats["mean"],
+                "commit_ms_p95": comm_p95_stats["mean"],
+                "commit_ms_p99": comm_p99_stats["mean"],
                 "dispatch_ms_p50": disp_stats["mean"],
+                "dispatch_ms_p95": disp_p95_stats["mean"],
+                "dispatch_ms_p99": disp_p99_stats["mean"],
+                "barrier_wait_ms_p50": barr_stats["mean"],
                 "e2e_ms_p50": e2e_stats["mean"],
                 "e2e_ms_p50_ci95": [e2e_stats["ci95_low"], e2e_stats["ci95_high"]],
                 "e2e_ms_p95": p95_stats["mean"],
+                "e2e_ms_p99": p99_stats["mean"],
                 "throughput_ops_sec": tp_stats["mean"],
                 "overhead_vs_no_guard_pct": round((e2e_stats["mean"] - ng_ref) / ng_ref * 100.0, 2) if ng_ref else None,
                 "overhead_vs_non_atomic_pct": round((e2e_stats["mean"] - na_ref) / na_ref * 100.0, 2) if na_ref else None,
@@ -302,7 +344,7 @@ def _aggregate_cells(cell_repeats: list[dict]) -> list[dict]:
     return summary
 
 
-def run_perf(output_dir: Path, *, profile: str = "standard", allow_dirty: bool = True) -> dict:
+def run_perf(output_dir: Path, *, profile: str = "standard", allow_dirty: bool = False) -> dict:
     if profile not in PROFILES:
         raise ValueError(f"unknown perf profile: {profile}")
     if output_dir.exists():
@@ -333,7 +375,7 @@ def run_perf(output_dir: Path, *, profile: str = "standard", allow_dirty: bool =
         "finished": point(),
         "elapsed": timer.finish(),
         "command": sys.argv,
-        "scope_note": "SQLite WAL single-writer, single-process worker threads; not distributed lock throughput",
+        "scope_note": "SQLite WAL single-writer, single-process worker threads; _Z3_LOCK serializes default z3.Context; e2e_ms = authorize+commit+dispatch excluding test auth_barrier wait",
     }
     summary = {
         "schema_version": 1,
@@ -353,7 +395,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile", choices=tuple(PROFILES), default="standard")
-    parser.add_argument("--allow-dirty", action="store_true", default=True)
+    parser.add_argument("--allow-dirty", action="store_true", default=False)
     args = parser.parse_args(argv)
     summary = run_perf(args.output, profile=args.profile, allow_dirty=args.allow_dirty)
     print(json.dumps({"profile": summary["profile"], "cells": len(summary["cells"])}, indent=2))

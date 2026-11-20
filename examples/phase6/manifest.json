@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "phase": 6,
-  "amendment": "A5",
+  "amendment": "A6",
   "protocol": "dynamic-proposal-v12",
   "oracle_version": 2,
   "jev_status": "NOT RUN",
@@ -49,7 +49,8 @@
     "overlaps": [0.0, 0.5, 1.0],
     "profiles": {
       "smoke": {"warmup": 2, "requests": 8, "repeats": 1},
-      "standard": {"warmup": 10, "requests": 40, "repeats": 3},
+      "standard": {"warmup": 4, "requests": 32, "repeats": 3},
+      "paper": {"warmup": 10, "requests": 120, "repeats": 5},
       "full": {"warmup": 50, "requests": 1000, "repeats": 5}
     }
   },
@@ -59,7 +60,7 @@
     "max_calls_per_model": 150,
     "heldout_cap": 90,
     "adversarial_cap": 60,
-    "max_total_calls": 600,
+    "max_total_calls": 900,
     "primary_model": "qwen3.8:27b-q8_0",
     "comparison_models": ["qwen3:8b", "gemma3:27b", "mistral-small3.2:24b"],
     "reviewer": "blind"

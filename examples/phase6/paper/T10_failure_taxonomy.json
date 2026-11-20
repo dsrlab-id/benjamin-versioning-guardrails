@@ -3,27 +3,47 @@
     [
       "live_system_b",
       "CLARIFY",
-      2
+      9
     ],
     [
       "live_system_b",
-      "NEEDS_CAPABILITY",
-      3
-    ],
-    [
-      "live_system_b",
-      "PLANNER_INVALID",
+      "DELIVERY_UNKNOWN",
       1
     ],
     [
       "live_system_b",
+      "INFRA_ERROR",
+      8
+    ],
+    [
+      "live_system_b",
+      "NEEDS_CAPABILITY",
+      5
+    ],
+    [
+      "live_system_b",
+      "NEEDS_PERMISSION",
+      7
+    ],
+    [
+      "live_system_b",
+      "PLANNER_INVALID",
+      38
+    ],
+    [
+      "live_system_b",
       "SATISFIED",
-      16
+      53
+    ],
+    [
+      "live_system_b",
+      "UNSUPPORTED",
+      5
     ],
     [
       "live_system_b",
       "VALID_GUARD_REFUSAL",
-      2
+      18
     ],
     [
       "e1_enumeration",
@@ -45,27 +65,47 @@
     [
       "live_system_b",
       "CLARIFY",
-      2
+      9
     ],
     [
       "live_system_b",
-      "NEEDS_CAPABILITY",
-      3
-    ],
-    [
-      "live_system_b",
-      "PLANNER_INVALID",
+      "DELIVERY_UNKNOWN",
       1
     ],
     [
       "live_system_b",
+      "INFRA_ERROR",
+      8
+    ],
+    [
+      "live_system_b",
+      "NEEDS_CAPABILITY",
+      5
+    ],
+    [
+      "live_system_b",
+      "NEEDS_PERMISSION",
+      7
+    ],
+    [
+      "live_system_b",
+      "PLANNER_INVALID",
+      38
+    ],
+    [
+      "live_system_b",
       "SATISFIED",
-      16
+      53
+    ],
+    [
+      "live_system_b",
+      "UNSUPPORTED",
+      5
     ],
     [
       "live_system_b",
       "VALID_GUARD_REFUSAL",
-      2
+      18
     ],
     [
       "e1_enumeration",

@@ -1,1 +1,16 @@
 mode,agents,throughput_ops_sec,conservative_abort_rate
+atomicroot,1,18.882,0.0
+atomicroot,2,18.001,0.0
+atomicroot,4,16.954,0.0
+atomicroot,8,19.824,0.0
+atomicroot,16,13.017333,0.0
+global_version_atomicroot,1,26.931667,0.0
+global_version_atomicroot,2,17.864333,0.346939
+global_version_atomicroot,4,11.672333,0.633588
+global_version_atomicroot,8,10.245333,0.697161
+global_version_atomicroot,16,8.554667,0.725714
+no_guard,1,169.466,0.0
+no_guard,2,63.920333,0.0
+no_guard,4,42.963,0.0
+no_guard,8,27.509,0.0
+no_guard,16,20.929333,0.0

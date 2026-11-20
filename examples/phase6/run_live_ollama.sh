@@ -58,13 +58,22 @@ for model in "${SELECTED[@]}"; do
     --authorize-live || echo "Catatan: adversarial exit $? (wajar jika overall_pass_rate < 1.0)"
 done
 
-echo "=== [E1b] Replay semua proposal B live terbaru ==="
-"$PY" examples/phase6/run_mechanism.py --manifest examples/phase6/manifest.json --output ".runs/phase6-mechanism-${STAMP}"
+if [ "${SKIP_MECHANISM:-0}" != "1" ]; then
+  echo "=== [E1b] Replay semua proposal B live terbaru ==="
+  "$PY" examples/phase6/run_mechanism.py --manifest examples/phase6/manifest.json --output ".runs/phase6-mechanism-${STAMP}" $ALLOW_DIRTY_FLAG
+fi
+
+if [ "${PAPER_PERF:-0}" = "1" ]; then
+  echo "=== [E2] Benchmark performa profil PAPER ==="
+  "$PY" examples/phase6/run_perf.py --profile paper --output ".runs/phase6-perf-paper-${STAMP}" $ALLOW_DIRTY_FLAG
+fi
 
 if [ "${FULL_PERF:-0}" = "1" ]; then
   echo "=== [E2] Benchmark performa profil FULL ==="
-  "$PY" examples/phase6/run_perf.py --profile full --output ".runs/phase6-perf-full-${STAMP}"
+  "$PY" examples/phase6/run_perf.py --profile full --output ".runs/phase6-perf-full-${STAMP}" $ALLOW_DIRTY_FLAG
 fi
 
-echo "=== Regenerasi Paket Data Paper ==="
-"$PY" examples/phase6/analyze.py --runs-dir .runs --paper-dir examples/phase6/paper --report docs/REPORTS/PHASE6_REPORT.md
+if [ "${SKIP_ANALYZE:-0}" != "1" ]; then
+  echo "=== Regenerasi Paket Data Paper ==="
+  "$PY" examples/phase6/analyze.py --runs-dir .runs --paper-dir examples/phase6/paper
+fi

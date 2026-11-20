@@ -23,6 +23,7 @@ from atomicroot.framework.labels import content_digest
 from atomicroot.integration.environment import local_identities
 from atomicroot.observability import Stopwatch, point
 from examples.phase55.live_27b_suite import git_state, write_manifest
+from examples.phase6.analyze import select_canonical_live_suites
 
 
 def _load_manifest(path: Path) -> dict:
@@ -65,15 +66,8 @@ def _new_bucket() -> dict:
 
 
 def _discover_b_suites(runs_dir: Path, smoke: bool) -> list[tuple[str, Path]]:
-    suites = []
-    if not runs_dir.exists():
-        return suites
-    for sub in sorted(runs_dir.iterdir()):
-        if not sub.is_dir():
-            continue
-        if sub.name.startswith(("v12-heldout", "v12-adversarial", "phase6-live")):
-            if (sub / "summary.json").exists():
-                suites.append((sub.name, sub))
+    canonical, _ = select_canonical_live_suites(runs_dir)
+    suites = [(name, path) for name, _, path, _, _ in canonical]
     if smoke:
         return suites[:1]
     return suites
@@ -138,7 +132,7 @@ def _run_b_replay(b_runs_root: Path, mutation_kinds: tuple[str, ...], smoke: boo
     return {"variants_evaluated": len(records), "aggregate_by_model": agg, "sample_records": records[:24]}
 
 
-def run_mechanism(manifest: dict, output_dir: Path, *, smoke: bool = False, b_runs_root: Path | None = None, allow_dirty: bool = True) -> dict:
+def run_mechanism(manifest: dict, output_dir: Path, *, smoke: bool = False, b_runs_root: Path | None = None, allow_dirty: bool = False) -> dict:
     if output_dir.exists():
         raise SystemExit(f"output directory already exists; evidence is never overwritten: {output_dir}")
     git = git_state()
@@ -171,7 +165,7 @@ def run_mechanism(manifest: dict, output_dir: Path, *, smoke: bool = False, b_ru
         for idx, sched in enumerate(executed_scheds):
             paired_w = with_schedule(base_w, sched)
             for mode in MODES:
-                art = run_eval(paired_w, mode, expected=sched, diagnostics=True)
+                art = run_eval(paired_w, mode, diagnostics=True)
                 _accumulate(by_mode[mode], art)
                 if idx == 0:
                     replay_checks["checked"] += 1
@@ -191,7 +185,12 @@ def run_mechanism(manifest: dict, output_dir: Path, *, smoke: bool = False, b_ru
             for mode in MODES:
                 art = run_eval(plan, mode, diagnostics=True)
                 _accumulate(by_mode[mode], art)
-        part_b[family] = {"plans": len(plans), "base_scenario": base_name, "modes": by_mode}
+        part_b[family] = {
+            "plans": len(plans),
+            "unique_schedules": len({tuple(p["preferred"]) for p in plans}),
+            "base_scenario": base_name,
+            "modes": by_mode,
+        }
 
     b_root = b_runs_root if b_runs_root is not None else (ROOT / ".runs")
     mutation_kinds = tuple(manifest["b_workload_replay"]["mutation_kinds"])
@@ -231,7 +230,7 @@ def main(argv=None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--b-runs-root", type=Path, default=ROOT / ".runs")
-    parser.add_argument("--allow-dirty", action="store_true", default=True)
+    parser.add_argument("--allow-dirty", action="store_true", default=False)
     args = parser.parse_args(argv)
     summary = run_mechanism(_load_manifest(args.manifest), args.output, smoke=args.smoke, b_runs_root=args.b_runs_root, allow_dirty=args.allow_dirty)
     print(json.dumps({"scenarios": len(summary["e1_scenarios"]), "families": len(summary["e1_seeded_families"]), "b_variants": summary["e1b_system_b_replay"]["variants_evaluated"], "replay_checks": summary["replay_checks"]}, indent=2))

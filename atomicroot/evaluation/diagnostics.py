@@ -37,11 +37,19 @@ def diagnose_authorize(host, request: dict, principal, *, grant_id: str | None =
             configure_evaluation(rt, "atomicroot", host.user)
             res = rt.authority.authorize(request, principal, grant_id=grant_id)
             footprint = res.get("footprint") or (res.get("ticket") or {}).get("footprint") or {}
+            resolved_label = None
+            if res.get("decision") == "ALLOW" and res.get("ticket"):
+                auth_row = rt.store._conn.execute(
+                    "SELECT data FROM authorizations WHERE ticket=?", (res["ticket"]["ticket_id"],)
+                ).fetchone()
+                if auth_row:
+                    resolved_label = json.loads(auth_row[0]).get("plan", {}).get("resolved_label")
             return {
                 "decision": res.get("decision"),
                 "footprint": footprint,
                 "policy": res.get("policy"),
                 "explanation": res.get("explanation"),
+                "resolved_label": resolved_label,
             }
         finally:
             rt.store.close()
@@ -90,10 +98,16 @@ def diagnose_commit(host, action, results: dict, auth_diagnostics: dict) -> dict
 
     principal = host.runtime.tasks.principal(task_id, action.data["agent"], host.user)
     pre = diagnose_authorize(host, request, principal, grant_id=grant_id)
+    orig_label = (authorization.get("plan") or {}).get("resolved_label")
+    pre_label = pre.get("resolved_label")
+    effect_semantics_changed = (
+        orig_label is not None and pre_label is not None and orig_label != pre_label
+    )
     return {
         "auth_id": auth_id,
         "initial_atomicroot_decision": init_diag.get("decision", "ALLOW"),
         "pre_commit_decision": pre["decision"],
+        "effect_semantics_changed": effect_semantics_changed,
         "stale_keys": sorted(stale_keys),
         "tampered": False,
         "replay_or_duplicate": False,
@@ -108,6 +122,7 @@ def summarize_diagnostics(mode: str, commit_records: list[dict]) -> dict:
     stale_accepted_count = 0
     conservative_abort_count = 0
     correct_abort_count = 0
+    effect_semantics_abort_count = 0
     fresh_accept_count = 0
 
     for rec in commit_records:
@@ -118,7 +133,8 @@ def summarize_diagnostics(mode: str, commit_records: list[dict]) -> dict:
         status = rec.get("commit_status")
         initial_allow = rec.get("initial_atomicroot_decision") == "ALLOW"
         pre_decision = rec.get("pre_commit_decision")
-        relevant_invalidation = bool(rec.get("stale_keys")) and pre_decision != "ALLOW"
+        effect_changed = bool(rec.get("effect_semantics_changed"))
+        relevant_invalidation = bool(rec.get("stale_keys")) and (pre_decision != "ALLOW" or effect_changed)
         if initial_allow and relevant_invalidation:
             stale_invalidation_attempts += 1
 
@@ -130,12 +146,14 @@ def summarize_diagnostics(mode: str, commit_records: list[dict]) -> dict:
                 label = "FRESH_ACCEPT"
                 fresh_accept_count += 1
         elif status == "STALE_TICKET":
-            if pre_decision == "ALLOW":
+            if pre_decision == "ALLOW" and not effect_changed:
                 label = "CONSERVATIVE_ABORT"
                 conservative_abort_count += 1
             else:
                 label = "CORRECT_ABORT"
                 correct_abort_count += 1
+                if pre_decision == "ALLOW" and effect_changed:
+                    effect_semantics_abort_count += 1
         else:
             label = "OTHER_REJECTED"
         classified.append({**rec, "classification": label})
@@ -166,6 +184,7 @@ def summarize_diagnostics(mode: str, commit_records: list[dict]) -> dict:
             "value": conservative_rate,
         },
         "correct_abort_count": correct_abort_count,
+        "effect_semantics_abort_count": effect_semantics_abort_count,
         "fresh_accept_count": fresh_accept_count,
         "records": classified,
     }

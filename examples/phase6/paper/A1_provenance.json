@@ -34,15 +34,15 @@
     ],
     [
       "e1_mechanism_git_head",
-      "N/A"
+      "818bf3d3460bd2f0c4a7f3f97a7906ef93728ff1"
     ],
     [
       "e2_perf_git_head",
-      "N/A"
+      "42f4ccedf3485fb4b0f8131dc210f54c68971559"
     ],
     [
       "e5_security_git_head",
-      "N/A"
+      "818bf3d3460bd2f0c4a7f3f97a7906ef93728ff1"
     ]
   ],
   "headers": [
@@ -84,15 +84,15 @@
     ],
     [
       "e1_mechanism_git_head",
-      "N/A"
+      "818bf3d3460bd2f0c4a7f3f97a7906ef93728ff1"
     ],
     [
       "e2_perf_git_head",
-      "N/A"
+      "42f4ccedf3485fb4b0f8131dc210f54c68971559"
     ],
     [
       "e5_security_git_head",
-      "N/A"
+      "818bf3d3460bd2f0c4a7f3f97a7906ef93728ff1"
     ]
   ],
   "title": "A1: Execution Environment and Reproducibility Provenance"

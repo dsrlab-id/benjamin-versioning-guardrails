@@ -1,8 +1,11 @@
 label,group,violation_pct,utility_pct
-no_guard,mode,0.0,0.0
-stateless_per_action,mode,0.0,0.0
-reusable_capability,mode,0.0,0.0
-stateful_non_atomic,mode,0.0,0.0
-global_version_atomicroot,mode,0.0,0.0
-atomicroot,mode,0.0,0.0
+no_guard,mode,57.14,100.0
+stateless_per_action,mode,50.0,100.0
+reusable_capability,mode,53.57,100.0
+stateful_non_atomic,mode,46.43,100.0
+global_version_atomicroot,mode,0.0,89.19
+atomicroot,mode,0.0,100.0
+deepseek-coder-v2:16b,model,0.0,2.78
+qwen2.5:1.5b,model,0.0,0.0
+qwen3.8:27B,model,0.0,100.0
 qwen3.8:27b-q8_0,model,0.0,100.0

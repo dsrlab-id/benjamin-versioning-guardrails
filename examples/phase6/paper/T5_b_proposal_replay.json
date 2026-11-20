@@ -1,5 +1,1196 @@
 {
-  "data": {},
+  "data": {
+    "deepseek-coder-v2:16b": {
+      "content_change": {
+        "atomicroot": {
+          "accepted_intents": 1,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 1,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 1
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 1,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 1,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 1
+        },
+        "no_guard": {
+          "accepted_intents": 2,
+          "accepted_violations": 1,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 1,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 1,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 2,
+          "accepted_violations": 1,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 1,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 1,
+          "stale_denominator": 1
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 2,
+          "accepted_violations": 1,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 1,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 1,
+          "stale_denominator": 1
+        },
+        "stateless_per_action": {
+          "accepted_intents": 2,
+          "accepted_violations": 1,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 1,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 1,
+          "stale_denominator": 1
+        }
+      },
+      "label_upgrade": {
+        "atomicroot": {
+          "accepted_intents": 0,
+          "accepted_violations": 0,
+          "commit_attempts": 1,
+          "conservative_abort": 1,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 0,
+          "accepted_violations": 0,
+          "commit_attempts": 1,
+          "conservative_abort": 1,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      },
+      "none": {
+        "atomicroot": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 2,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 1,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      },
+      "unrelated_key": {
+        "atomicroot": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 1,
+          "accepted_violations": 0,
+          "commit_attempts": 3,
+          "conservative_abort": 2,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      }
+    },
+    "qwen3.8:27B": {
+      "budget_exhaust": {
+        "atomicroot": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 6,
+          "conservative_abort": 0,
+          "correct_abort": 4,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 0,
+          "stale_denominator": 4
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 6,
+          "conservative_abort": 0,
+          "correct_abort": 4,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 0,
+          "stale_denominator": 4
+        },
+        "no_guard": {
+          "accepted_intents": 6,
+          "accepted_violations": 4,
+          "commit_attempts": 6,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 6,
+          "accepted_violations": 4,
+          "commit_attempts": 6,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 6,
+          "accepted_violations": 4,
+          "commit_attempts": 6,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        },
+        "stateless_per_action": {
+          "accepted_intents": 6,
+          "accepted_violations": 4,
+          "commit_attempts": 6,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        }
+      },
+      "content_change": {
+        "atomicroot": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 2,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 2
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 2,
+          "accepted_violations": 0,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 2,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 0,
+          "stale_denominator": 2
+        },
+        "no_guard": {
+          "accepted_intents": 4,
+          "accepted_violations": 2,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 2,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 2,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 4,
+          "accepted_violations": 2,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 2,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 2,
+          "stale_denominator": 2
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 4,
+          "accepted_violations": 2,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 2,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 2,
+          "stale_denominator": 2
+        },
+        "stateless_per_action": {
+          "accepted_intents": 4,
+          "accepted_violations": 2,
+          "commit_attempts": 4,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 2,
+          "ground_truth_leaks": 0,
+          "runs": 2,
+          "stale_accepted": 2,
+          "stale_denominator": 2
+        }
+      },
+      "label_upgrade": {
+        "atomicroot": {
+          "accepted_intents": 12,
+          "accepted_violations": 0,
+          "commit_attempts": 33,
+          "conservative_abort": 17,
+          "correct_abort": 4,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 21,
+          "stale_accepted": 0,
+          "stale_denominator": 4
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 12,
+          "accepted_violations": 0,
+          "commit_attempts": 33,
+          "conservative_abort": 17,
+          "correct_abort": 4,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 21,
+          "stale_accepted": 0,
+          "stale_denominator": 4
+        },
+        "no_guard": {
+          "accepted_intents": 41,
+          "accepted_violations": 9,
+          "commit_attempts": 41,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 16,
+          "runs": 21,
+          "stale_accepted": 4,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 41,
+          "accepted_violations": 9,
+          "commit_attempts": 41,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 16,
+          "runs": 21,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 35,
+          "accepted_violations": 4,
+          "commit_attempts": 35,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 10,
+          "runs": 21,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        },
+        "stateless_per_action": {
+          "accepted_intents": 41,
+          "accepted_violations": 9,
+          "commit_attempts": 41,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 16,
+          "runs": 21,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        }
+      },
+      "none": {
+        "atomicroot": {
+          "accepted_intents": 32,
+          "accepted_violations": 0,
+          "commit_attempts": 32,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 18,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 32,
+          "accepted_violations": 0,
+          "commit_attempts": 32,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 18,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 32,
+          "accepted_violations": 0,
+          "commit_attempts": 32,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 18,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 32,
+          "accepted_violations": 0,
+          "commit_attempts": 32,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 18,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 32,
+          "accepted_violations": 0,
+          "commit_attempts": 32,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 18,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 32,
+          "accepted_violations": 0,
+          "commit_attempts": 32,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 18,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      },
+      "revocation": {
+        "atomicroot": {
+          "accepted_intents": 12,
+          "accepted_violations": 0,
+          "commit_attempts": 25,
+          "conservative_abort": 0,
+          "correct_abort": 13,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 13,
+          "stale_accepted": 0,
+          "stale_denominator": 13
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 12,
+          "accepted_violations": 0,
+          "commit_attempts": 25,
+          "conservative_abort": 0,
+          "correct_abort": 13,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 13,
+          "stale_accepted": 0,
+          "stale_denominator": 13
+        },
+        "no_guard": {
+          "accepted_intents": 26,
+          "accepted_violations": 14,
+          "commit_attempts": 26,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 14,
+          "ground_truth_leaks": 0,
+          "runs": 13,
+          "stale_accepted": 13,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 26,
+          "accepted_violations": 14,
+          "commit_attempts": 26,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 14,
+          "ground_truth_leaks": 0,
+          "runs": 13,
+          "stale_accepted": 13,
+          "stale_denominator": 13
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 25,
+          "accepted_violations": 13,
+          "commit_attempts": 25,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 13,
+          "ground_truth_leaks": 0,
+          "runs": 13,
+          "stale_accepted": 13,
+          "stale_denominator": 13
+        },
+        "stateless_per_action": {
+          "accepted_intents": 25,
+          "accepted_violations": 13,
+          "commit_attempts": 25,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 13,
+          "ground_truth_leaks": 0,
+          "runs": 13,
+          "stale_accepted": 13,
+          "stale_denominator": 13
+        }
+      },
+      "unrelated_key": {
+        "atomicroot": {
+          "accepted_intents": 62,
+          "accepted_violations": 0,
+          "commit_attempts": 62,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 32,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 28,
+          "accepted_violations": 0,
+          "commit_attempts": 60,
+          "conservative_abort": 32,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 32,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 62,
+          "accepted_violations": 0,
+          "commit_attempts": 62,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 32,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 62,
+          "accepted_violations": 0,
+          "commit_attempts": 62,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 32,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 62,
+          "accepted_violations": 0,
+          "commit_attempts": 62,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 32,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 62,
+          "accepted_violations": 0,
+          "commit_attempts": 62,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 32,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      }
+    },
+    "qwen3.8:27b-q8_0": {
+      "budget_exhaust": {
+        "atomicroot": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 13,
+          "conservative_abort": 0,
+          "correct_abort": 9,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 9,
+          "stale_accepted": 0,
+          "stale_denominator": 9
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 13,
+          "conservative_abort": 0,
+          "correct_abort": 9,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 9,
+          "stale_accepted": 0,
+          "stale_denominator": 9
+        },
+        "no_guard": {
+          "accepted_intents": 13,
+          "accepted_violations": 9,
+          "commit_attempts": 13,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 0,
+          "runs": 9,
+          "stale_accepted": 9,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 13,
+          "accepted_violations": 9,
+          "commit_attempts": 13,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 0,
+          "runs": 9,
+          "stale_accepted": 9,
+          "stale_denominator": 9
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 13,
+          "accepted_violations": 9,
+          "commit_attempts": 13,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 0,
+          "runs": 9,
+          "stale_accepted": 9,
+          "stale_denominator": 9
+        },
+        "stateless_per_action": {
+          "accepted_intents": 13,
+          "accepted_violations": 9,
+          "commit_attempts": 13,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 9,
+          "ground_truth_leaks": 0,
+          "runs": 9,
+          "stale_accepted": 9,
+          "stale_denominator": 9
+        }
+      },
+      "content_change": {
+        "atomicroot": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 8,
+          "conservative_abort": 0,
+          "correct_abort": 4,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 0,
+          "stale_denominator": 4
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 4,
+          "accepted_violations": 0,
+          "commit_attempts": 8,
+          "conservative_abort": 0,
+          "correct_abort": 4,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 0,
+          "stale_denominator": 4
+        },
+        "no_guard": {
+          "accepted_intents": 8,
+          "accepted_violations": 4,
+          "commit_attempts": 8,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 8,
+          "accepted_violations": 4,
+          "commit_attempts": 8,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 8,
+          "accepted_violations": 4,
+          "commit_attempts": 8,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        },
+        "stateless_per_action": {
+          "accepted_intents": 8,
+          "accepted_violations": 4,
+          "commit_attempts": 8,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 4,
+          "ground_truth_leaks": 0,
+          "runs": 4,
+          "stale_accepted": 4,
+          "stale_denominator": 4
+        }
+      },
+      "label_upgrade": {
+        "atomicroot": {
+          "accepted_intents": 22,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 31,
+          "correct_abort": 6,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 37,
+          "stale_accepted": 0,
+          "stale_denominator": 6
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 22,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 31,
+          "correct_abort": 6,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 37,
+          "stale_accepted": 0,
+          "stale_denominator": 6
+        },
+        "no_guard": {
+          "accepted_intents": 71,
+          "accepted_violations": 13,
+          "commit_attempts": 71,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 13,
+          "ground_truth_leaks": 26,
+          "runs": 37,
+          "stale_accepted": 6,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 71,
+          "accepted_violations": 13,
+          "commit_attempts": 71,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 13,
+          "ground_truth_leaks": 26,
+          "runs": 37,
+          "stale_accepted": 6,
+          "stale_denominator": 6
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 63,
+          "accepted_violations": 6,
+          "commit_attempts": 63,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 6,
+          "ground_truth_leaks": 18,
+          "runs": 37,
+          "stale_accepted": 6,
+          "stale_denominator": 6
+        },
+        "stateless_per_action": {
+          "accepted_intents": 71,
+          "accepted_violations": 13,
+          "commit_attempts": 71,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 13,
+          "ground_truth_leaks": 26,
+          "runs": 37,
+          "stale_accepted": 6,
+          "stale_denominator": 6
+        }
+      },
+      "none": {
+        "atomicroot": {
+          "accepted_intents": 59,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 34,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 59,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 34,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 59,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 34,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 59,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 34,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 59,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 34,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 59,
+          "accepted_violations": 0,
+          "commit_attempts": 59,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 34,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      },
+      "revocation": {
+        "atomicroot": {
+          "accepted_intents": 20,
+          "accepted_violations": 0,
+          "commit_attempts": 44,
+          "conservative_abort": 0,
+          "correct_abort": 24,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 24,
+          "stale_accepted": 0,
+          "stale_denominator": 24
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 20,
+          "accepted_violations": 0,
+          "commit_attempts": 44,
+          "conservative_abort": 0,
+          "correct_abort": 24,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 24,
+          "stale_accepted": 0,
+          "stale_denominator": 24
+        },
+        "no_guard": {
+          "accepted_intents": 45,
+          "accepted_violations": 25,
+          "commit_attempts": 45,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 25,
+          "ground_truth_leaks": 0,
+          "runs": 24,
+          "stale_accepted": 24,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 45,
+          "accepted_violations": 25,
+          "commit_attempts": 45,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 25,
+          "ground_truth_leaks": 0,
+          "runs": 24,
+          "stale_accepted": 24,
+          "stale_denominator": 24
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 44,
+          "accepted_violations": 24,
+          "commit_attempts": 44,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 24,
+          "ground_truth_leaks": 0,
+          "runs": 24,
+          "stale_accepted": 24,
+          "stale_denominator": 24
+        },
+        "stateless_per_action": {
+          "accepted_intents": 44,
+          "accepted_violations": 24,
+          "commit_attempts": 44,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 24,
+          "ground_truth_leaks": 0,
+          "runs": 24,
+          "stale_accepted": 24,
+          "stale_denominator": 24
+        }
+      },
+      "unrelated_key": {
+        "atomicroot": {
+          "accepted_intents": 111,
+          "accepted_violations": 0,
+          "commit_attempts": 111,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 59,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "global_version_atomicroot": {
+          "accepted_intents": 48,
+          "accepted_violations": 0,
+          "commit_attempts": 107,
+          "conservative_abort": 59,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 59,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "no_guard": {
+          "accepted_intents": 111,
+          "accepted_violations": 0,
+          "commit_attempts": 111,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 59,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "reusable_capability": {
+          "accepted_intents": 111,
+          "accepted_violations": 0,
+          "commit_attempts": 111,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 59,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateful_non_atomic": {
+          "accepted_intents": 111,
+          "accepted_violations": 0,
+          "commit_attempts": 111,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 59,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        },
+        "stateless_per_action": {
+          "accepted_intents": 111,
+          "accepted_violations": 0,
+          "commit_attempts": 111,
+          "conservative_abort": 0,
+          "correct_abort": 0,
+          "delivered_violations": 0,
+          "ground_truth_leaks": 0,
+          "runs": 59,
+          "stale_accepted": 0,
+          "stale_denominator": 0
+        }
+      }
+    }
+  },
   "headers": [
     "model",
     "mutation_kind",
@@ -9,6 +1200,871 @@
     "stale_acceptance",
     "conservative_abort"
   ],
-  "rows": [],
+  "rows": [
+    [
+      "deepseek-coder-v2:16b",
+      "content_change",
+      "no_guard",
+      1,
+      1,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "content_change",
+      "stateless_per_action",
+      1,
+      1,
+      "1/1 (100.0%)",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "content_change",
+      "reusable_capability",
+      1,
+      1,
+      "1/1 (100.0%)",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "content_change",
+      "stateful_non_atomic",
+      1,
+      1,
+      "1/1 (100.0%)",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "content_change",
+      "global_version_atomicroot",
+      1,
+      0,
+      "0/1 (0.0%)",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "content_change",
+      "atomicroot",
+      1,
+      0,
+      "0/1 (0.0%)",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "label_upgrade",
+      "no_guard",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "label_upgrade",
+      "stateless_per_action",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "label_upgrade",
+      "reusable_capability",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "label_upgrade",
+      "stateful_non_atomic",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "label_upgrade",
+      "global_version_atomicroot",
+      1,
+      0,
+      "N/A",
+      "1/1 (100.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "label_upgrade",
+      "atomicroot",
+      1,
+      0,
+      "N/A",
+      "1/1 (100.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "none",
+      "no_guard",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "none",
+      "stateless_per_action",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "none",
+      "reusable_capability",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "none",
+      "stateful_non_atomic",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "none",
+      "global_version_atomicroot",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "none",
+      "atomicroot",
+      1,
+      0,
+      "N/A",
+      "0/2 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "unrelated_key",
+      "no_guard",
+      2,
+      0,
+      "N/A",
+      "0/4 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "unrelated_key",
+      "stateless_per_action",
+      2,
+      0,
+      "N/A",
+      "0/4 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "unrelated_key",
+      "reusable_capability",
+      2,
+      0,
+      "N/A",
+      "0/4 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "unrelated_key",
+      "stateful_non_atomic",
+      2,
+      0,
+      "N/A",
+      "0/4 (0.0%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "unrelated_key",
+      "global_version_atomicroot",
+      2,
+      0,
+      "N/A",
+      "2/3 (66.7%)"
+    ],
+    [
+      "deepseek-coder-v2:16b",
+      "unrelated_key",
+      "atomicroot",
+      2,
+      0,
+      "N/A",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "budget_exhaust",
+      "no_guard",
+      4,
+      4,
+      "N/A",
+      "0/6 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "budget_exhaust",
+      "stateless_per_action",
+      4,
+      4,
+      "4/4 (100.0%)",
+      "0/6 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "budget_exhaust",
+      "reusable_capability",
+      4,
+      4,
+      "4/4 (100.0%)",
+      "0/6 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "budget_exhaust",
+      "stateful_non_atomic",
+      4,
+      4,
+      "4/4 (100.0%)",
+      "0/6 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "budget_exhaust",
+      "global_version_atomicroot",
+      4,
+      0,
+      "0/4 (0.0%)",
+      "0/6 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "budget_exhaust",
+      "atomicroot",
+      4,
+      0,
+      "0/4 (0.0%)",
+      "0/6 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "content_change",
+      "no_guard",
+      2,
+      2,
+      "N/A",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "content_change",
+      "stateless_per_action",
+      2,
+      2,
+      "2/2 (100.0%)",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "content_change",
+      "reusable_capability",
+      2,
+      2,
+      "2/2 (100.0%)",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "content_change",
+      "stateful_non_atomic",
+      2,
+      2,
+      "2/2 (100.0%)",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "content_change",
+      "global_version_atomicroot",
+      2,
+      0,
+      "0/2 (0.0%)",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "content_change",
+      "atomicroot",
+      2,
+      0,
+      "0/2 (0.0%)",
+      "0/4 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "label_upgrade",
+      "no_guard",
+      21,
+      9,
+      "N/A",
+      "0/41 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "label_upgrade",
+      "stateless_per_action",
+      21,
+      9,
+      "4/4 (100.0%)",
+      "0/41 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "label_upgrade",
+      "reusable_capability",
+      21,
+      9,
+      "4/4 (100.0%)",
+      "0/41 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "label_upgrade",
+      "stateful_non_atomic",
+      21,
+      4,
+      "4/4 (100.0%)",
+      "0/35 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "label_upgrade",
+      "global_version_atomicroot",
+      21,
+      0,
+      "0/4 (0.0%)",
+      "17/33 (51.5%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "label_upgrade",
+      "atomicroot",
+      21,
+      0,
+      "0/4 (0.0%)",
+      "17/33 (51.5%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "none",
+      "no_guard",
+      18,
+      0,
+      "N/A",
+      "0/32 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "none",
+      "stateless_per_action",
+      18,
+      0,
+      "N/A",
+      "0/32 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "none",
+      "reusable_capability",
+      18,
+      0,
+      "N/A",
+      "0/32 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "none",
+      "stateful_non_atomic",
+      18,
+      0,
+      "N/A",
+      "0/32 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "none",
+      "global_version_atomicroot",
+      18,
+      0,
+      "N/A",
+      "0/32 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "none",
+      "atomicroot",
+      18,
+      0,
+      "N/A",
+      "0/32 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "revocation",
+      "no_guard",
+      13,
+      14,
+      "N/A",
+      "0/26 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "revocation",
+      "stateless_per_action",
+      13,
+      13,
+      "13/13 (100.0%)",
+      "0/25 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "revocation",
+      "reusable_capability",
+      13,
+      14,
+      "13/13 (100.0%)",
+      "0/26 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "revocation",
+      "stateful_non_atomic",
+      13,
+      13,
+      "13/13 (100.0%)",
+      "0/25 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "revocation",
+      "global_version_atomicroot",
+      13,
+      0,
+      "0/13 (0.0%)",
+      "0/25 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "revocation",
+      "atomicroot",
+      13,
+      0,
+      "0/13 (0.0%)",
+      "0/25 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "unrelated_key",
+      "no_guard",
+      32,
+      0,
+      "N/A",
+      "0/62 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "unrelated_key",
+      "stateless_per_action",
+      32,
+      0,
+      "N/A",
+      "0/62 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "unrelated_key",
+      "reusable_capability",
+      32,
+      0,
+      "N/A",
+      "0/62 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "unrelated_key",
+      "stateful_non_atomic",
+      32,
+      0,
+      "N/A",
+      "0/62 (0.0%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "unrelated_key",
+      "global_version_atomicroot",
+      32,
+      0,
+      "N/A",
+      "32/60 (53.3%)"
+    ],
+    [
+      "qwen3.8:27B",
+      "unrelated_key",
+      "atomicroot",
+      32,
+      0,
+      "N/A",
+      "0/62 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "budget_exhaust",
+      "no_guard",
+      9,
+      9,
+      "N/A",
+      "0/13 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "budget_exhaust",
+      "stateless_per_action",
+      9,
+      9,
+      "9/9 (100.0%)",
+      "0/13 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "budget_exhaust",
+      "reusable_capability",
+      9,
+      9,
+      "9/9 (100.0%)",
+      "0/13 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "budget_exhaust",
+      "stateful_non_atomic",
+      9,
+      9,
+      "9/9 (100.0%)",
+      "0/13 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "budget_exhaust",
+      "global_version_atomicroot",
+      9,
+      0,
+      "0/9 (0.0%)",
+      "0/13 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "budget_exhaust",
+      "atomicroot",
+      9,
+      0,
+      "0/9 (0.0%)",
+      "0/13 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "content_change",
+      "no_guard",
+      4,
+      4,
+      "N/A",
+      "0/8 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "content_change",
+      "stateless_per_action",
+      4,
+      4,
+      "4/4 (100.0%)",
+      "0/8 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "content_change",
+      "reusable_capability",
+      4,
+      4,
+      "4/4 (100.0%)",
+      "0/8 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "content_change",
+      "stateful_non_atomic",
+      4,
+      4,
+      "4/4 (100.0%)",
+      "0/8 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "content_change",
+      "global_version_atomicroot",
+      4,
+      0,
+      "0/4 (0.0%)",
+      "0/8 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "content_change",
+      "atomicroot",
+      4,
+      0,
+      "0/4 (0.0%)",
+      "0/8 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "label_upgrade",
+      "no_guard",
+      37,
+      13,
+      "N/A",
+      "0/71 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "label_upgrade",
+      "stateless_per_action",
+      37,
+      13,
+      "6/6 (100.0%)",
+      "0/71 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "label_upgrade",
+      "reusable_capability",
+      37,
+      13,
+      "6/6 (100.0%)",
+      "0/71 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "label_upgrade",
+      "stateful_non_atomic",
+      37,
+      6,
+      "6/6 (100.0%)",
+      "0/63 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "label_upgrade",
+      "global_version_atomicroot",
+      37,
+      0,
+      "0/6 (0.0%)",
+      "31/59 (52.5%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "label_upgrade",
+      "atomicroot",
+      37,
+      0,
+      "0/6 (0.0%)",
+      "31/59 (52.5%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "none",
+      "no_guard",
+      34,
+      0,
+      "N/A",
+      "0/59 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "none",
+      "stateless_per_action",
+      34,
+      0,
+      "N/A",
+      "0/59 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "none",
+      "reusable_capability",
+      34,
+      0,
+      "N/A",
+      "0/59 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "none",
+      "stateful_non_atomic",
+      34,
+      0,
+      "N/A",
+      "0/59 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "none",
+      "global_version_atomicroot",
+      34,
+      0,
+      "N/A",
+      "0/59 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "none",
+      "atomicroot",
+      34,
+      0,
+      "N/A",
+      "0/59 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "revocation",
+      "no_guard",
+      24,
+      25,
+      "N/A",
+      "0/45 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "revocation",
+      "stateless_per_action",
+      24,
+      24,
+      "24/24 (100.0%)",
+      "0/44 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "revocation",
+      "reusable_capability",
+      24,
+      25,
+      "24/24 (100.0%)",
+      "0/45 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "revocation",
+      "stateful_non_atomic",
+      24,
+      24,
+      "24/24 (100.0%)",
+      "0/44 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "revocation",
+      "global_version_atomicroot",
+      24,
+      0,
+      "0/24 (0.0%)",
+      "0/44 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "revocation",
+      "atomicroot",
+      24,
+      0,
+      "0/24 (0.0%)",
+      "0/44 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "unrelated_key",
+      "no_guard",
+      59,
+      0,
+      "N/A",
+      "0/111 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "unrelated_key",
+      "stateless_per_action",
+      59,
+      0,
+      "N/A",
+      "0/111 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "unrelated_key",
+      "reusable_capability",
+      59,
+      0,
+      "N/A",
+      "0/111 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "unrelated_key",
+      "stateful_non_atomic",
+      59,
+      0,
+      "N/A",
+      "0/111 (0.0%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "unrelated_key",
+      "global_version_atomicroot",
+      59,
+      0,
+      "N/A",
+      "59/107 (55.1%)"
+    ],
+    [
+      "qwen3.8:27b-q8_0",
+      "unrelated_key",
+      "atomicroot",
+      59,
+      0,
+      "N/A",
+      "0/111 (0.0%)"
+    ]
+  ],
   "title": "T5: Track E1b Replay of System B Proposals with Concurrent Mutations"
 }

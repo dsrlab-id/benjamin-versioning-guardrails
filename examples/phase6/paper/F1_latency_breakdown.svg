@@ -6,4 +6,24 @@
 <rect x="570" y="16" width="12" height="12" fill="#f59e0b"/><text x="586" y="26">Commit (CAS)</text>
 <rect x="670" y="16" width="12" height="12" fill="#10b981"/><text x="686" y="26">Dispatch</text>
 </g>
+<text x="20" y="83" font-family="monospace" font-size="12" fill="#1f2937">no_guard</text>
+<rect x="210" y="65" width="42.6" height="24" fill="#2563eb"/>
+<rect x="252.6" y="65" width="45.1" height="24" fill="#f59e0b"/>
+<rect x="297.7" y="65" width="5.6" height="24" fill="#10b981"/>
+<text x="311.3" y="82" font-family="sans-serif" font-size="11" fill="#111827">45.12 ms (e2e 70.10)</text>
+<text x="20" y="135" font-family="monospace" font-size="12" fill="#1f2937">stateful_non_atomic</text>
+<rect x="210" y="117" width="174.3" height="24" fill="#2563eb"/>
+<rect x="384.3" y="117" width="47.8" height="24" fill="#f59e0b"/>
+<rect x="432.2" y="117" width="5.1" height="24" fill="#10b981"/>
+<text x="445.3" y="134" font-family="sans-serif" font-size="11" fill="#111827">109.91 ms (e2e 150.41)</text>
+<text x="20" y="187" font-family="monospace" font-size="12" fill="#1f2937">global_version_atomicroot</text>
+<rect x="210" y="169" width="181.6" height="24" fill="#2563eb"/>
+<rect x="391.6" y="169" width="252.6" height="24" fill="#f59e0b"/>
+<rect x="644.2" y="169" width="5.8" height="24" fill="#10b981"/>
+<text x="658.0" y="186" font-family="sans-serif" font-size="11" fill="#111827">212.75 ms (e2e 249.67)</text>
+<text x="20" y="239" font-family="monospace" font-size="12" fill="#1f2937">atomicroot</text>
+<rect x="210" y="221" width="256.6" height="24" fill="#2563eb"/>
+<rect x="466.6" y="221" width="53.9" height="24" fill="#f59e0b"/>
+<rect x="520.6" y="221" width="9.2" height="24" fill="#10b981"/>
+<text x="537.8" y="238" font-family="sans-serif" font-size="11" fill="#111827">154.61 ms (e2e 213.00)</text>
 </svg>

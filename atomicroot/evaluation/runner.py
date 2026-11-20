@@ -71,6 +71,20 @@ class EvaluationAdapter(ReplayHost):
         for connection in self.connections[previous:]: self._prepare(connection)
         return runtime
 
+    @staticmethod
+    def ready(action, results):
+        if not ReplayHost.ready(action, results):
+            return False
+        ref = action.data.get("read_receipt_from")
+        if ref is not None:
+            ref_obs = results.get(ref) or {}
+            has_receipt = (
+                isinstance(ref_obs.get("detail"), dict) and isinstance(ref_obs["detail"].get("receipt"), dict)
+            ) or isinstance(ref_obs.get("receipt"), dict) or ("receipt_id" in ref_obs)
+            if not has_receipt:
+                return False
+        return True
+
     def execute(self, action, results):
         if "read_receipt_from" in action.data:
             data = freeze_json(action.data)

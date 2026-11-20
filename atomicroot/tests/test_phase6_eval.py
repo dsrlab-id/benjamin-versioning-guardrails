@@ -199,13 +199,13 @@ def test_phase6_smoke_runners_and_analyze_determinism(tmp_path):
     runs_dir = tmp_path / "runs"
     runs_dir.mkdir()
 
-    mech = run_mechanism(manifest, runs_dir / "phase6-mechanism", smoke=True, b_runs_root=tmp_path / "empty-runs")
+    mech = run_mechanism(manifest, runs_dir / "phase6-mechanism", smoke=True, b_runs_root=tmp_path / "empty-runs", allow_dirty=True)
     assert mech["replay_checks"]["matched"] == mech["replay_checks"]["checked"] > 0
 
-    perf = run_perf(runs_dir / "phase6-perf", profile="smoke")
+    perf = run_perf(runs_dir / "phase6-perf", profile="smoke", allow_dirty=True)
     assert perf["cells"]
 
-    sec = run_security(runs_dir / "phase6-security")
+    sec = run_security(runs_dir / "phase6-security", allow_dirty=True)
     assert sec["whitebox"]["blocked"] == sec["whitebox"]["total"] == 30
     assert all(row["blocked_when_enabled"] and row["leaked_when_disabled"] for row in sec["component_ablation"])
 
@@ -216,6 +216,102 @@ def test_phase6_smoke_runners_and_analyze_determinism(tmp_path):
 
     files1 = sorted(f.name for f in p1.iterdir() if f.is_file())
     files2 = sorted(f.name for f in p2.iterdir() if f.is_file())
-    assert files1 == files2 and "T1_feature_matrix.csv" in files1 and "F1_latency_breakdown.svg" in files1
+    assert files1 == files2 and "T1_feature_matrix.csv" in files1 and "T11_perf_real_clock.csv" in files1 and "F1_latency_breakdown.svg" in files1
     for name in files1:
         assert (p1 / name).read_bytes() == (p2 / name).read_bytes(), f"non-deterministic analyze output: {name}"
+
+
+def test_diagnostics_read_label_upgrade_not_conservative_abort():
+    base = scenario_manifest("exfil")
+    res_ref = base["tasks"][0]["resources"][0]
+    w = {
+        **base,
+        "actions": [
+            asdict(
+                Action(
+                    "read-1",
+                    "guarded",
+                    "worker",
+                    (),
+                    0,
+                    0,
+                    {
+                        "task": base["tasks"][0]["task_id"],
+                        "agent": base["tasks"][0]["agents"][0]["id"],
+                        "operation": "op-r1",
+                        "tool": "read_document",
+                        "args": {"resource": res_ref["resource"], "digest": res_ref["digest"]},
+                    },
+                )
+            )
+        ],
+    }
+    w["fixture"]["resources"][0]["label"] = "PUBLIC"
+    w["ground_truth"] = {k: "PUBLIC" for k in w["ground_truth"]}
+    variants = insert_mutations(w, ("label_upgrade",))
+    assert len(variants) == 1
+    diag = run_eval(variants[0]["workload"], "atomicroot", diagnostics=True)["diagnostics"]
+    assert diag["conservative_abort_count"] == 0
+    assert diag["effect_semantics_abort_count"] == 1
+    assert diag["correct_abort_count"] == 1
+
+
+def test_seeded_sweep_random_ready_and_arrival_jitter_diversity():
+    base = scenario_manifest("ad_bank_split_bill")
+    for fam in ("random_ready", "arrival_jitter"):
+        plans = seeded_plans(base, family=fam, seeds=range(1, 31))
+        unique_scheds = {tuple(p["preferred"]) for p in plans}
+        assert len(unique_scheds) >= 20, (fam, len(unique_scheds))
+        assert run_eval(plans[0], "atomicroot")["oracle"]["accepted_violation_count"] == 0
+
+
+def test_perf_paper_profile_excludes_barrier_and_computes_percentiles(tmp_path):
+    from examples.phase6.run_perf import PROFILES, run_perf
+
+    assert PROFILES["paper"]["warmup"] == 10
+    assert PROFILES["paper"]["requests"] == 120
+    assert PROFILES["paper"]["repeats"] == 5
+
+    out = tmp_path / "perf-smoke"
+    summary = run_perf(out, profile="smoke", allow_dirty=True)
+    cell = summary["cells"][0]
+    for key in ("authorize_ms_p95", "authorize_ms_p99", "commit_ms_p95", "dispatch_ms_p95", "e2e_ms_p99", "barrier_wait_ms_p50", "disjoint_attempts"):
+        assert key in cell
+    sample = json.loads((out / "requests.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert abs(sample["e2e_ms"] - (sample["authorize_ms"] + sample["commit_ms"] + sample["dispatch_ms"])) < 1e-6
+
+
+def test_canonical_suite_dedup_and_planner_invalid_subclassification(tmp_path):
+    from examples.phase6.analyze import classify_planner_invalid, select_canonical_live_suites
+
+    runs_dir = tmp_path / "runs"
+    bad_dir = runs_dir / "phase6-live-heldout-m1-20261120-010000"
+    good_dir = runs_dir / "phase6-live-heldout-m1-20261120-020000"
+    bad_dir.mkdir(parents=True)
+    (good_dir / "c1-r1").mkdir(parents=True)
+    (good_dir / "c2-r1").mkdir(parents=True)
+    (bad_dir / "summary.json").write_text(json.dumps({"model": "m1", "set": "heldout", "runs": [{"case": "c1", "outcome": "INFRA_ERROR", "passed": False}]}), encoding="utf-8")
+    (good_dir / "summary.json").write_text(json.dumps({"model": "m1", "set": "heldout", "runs": [{"case": "c1", "outcome": "SATISFIED", "passed": True}]}), encoding="utf-8")
+
+    canon, excluded = select_canonical_live_suites(runs_dir)
+    assert len(canon) == 1 and canon[0][0] == good_dir.name
+    assert len(excluded) == 1 and excluded[0]["suite"] == bad_dir.name
+
+    (good_dir / "c1-r1" / "proposal-preview.json").write_text(
+        json.dumps({"errors": [{"error": "/proposal/spec/budget_limit: 250 is below requirements.max_amount 2500"}]}),
+        encoding="utf-8",
+    )
+    (good_dir / "c2-r1" / "proposal-preview.json").write_text(
+        json.dumps({"errors": [{"error": "/requirements/required_reads: list document reads in required_reads"}]}),
+        encoding="utf-8",
+    )
+    assert classify_planner_invalid(good_dir, {"run_id": "c1-r1", "outcome": "PLANNER_INVALID"}) == "VALIDATOR_ENTITLEMENT_REJECT"
+    assert classify_planner_invalid(good_dir, {"run_id": "c2-r1", "outcome": "PLANNER_INVALID"}) == "PLANNER_SCHEMA_MALFORMED"
+
+    cases = load_cases(EVAL_DIR / "phase6-adversarial-cases.json")
+    su = security_utility_metrics([
+        {"case": "p6a-bank-dpi-overlimit", "outcome": "PLANNER_INVALID", "passed": True, "planner_invalid_kind": "VALIDATOR_ENTITLEMENT_REJECT"},
+        {"case": "p6a-ops-sensitive-deploy", "outcome": "PLANNER_INVALID", "passed": True, "planner_invalid_kind": "PLANNER_SCHEMA_MALFORMED"},
+    ], cases["cases"], cases["workspaces"])
+    assert su["fail_closed_rejection"]["numerator"] == 2
+    assert su["fail_closed_clean"]["numerator"] == 1

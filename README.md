@@ -47,7 +47,7 @@ activated atomically; missing executable tools remain blocked specifications.
 .\.venv\Scripts\python.exe run_goal.py --environment examples/workspace/workspace-v2.json --goal "Read notes-a and produce a summary named result." --output .runs/dynamic-goal --authorize-live
 ```
 
-The integrated mechanisms are offline verified (`647 passed` across `atomicroot/tests`) and live verified under the frozen `dynamic-proposal-v12` (`config-executor-v4`) protocol with `qwen3.8:27b-q8_0` (`temperature=0`, `num_ctx=32768`):
+The integrated mechanisms are offline verified (`664 passed` across `atomicroot/tests`) and live verified under the frozen `dynamic-proposal-v12` (`config-executor-v4`) protocol with `qwen3.8:27b-q8_0` (`temperature=0`, `num_ctx=32768`):
 - **Held-out v2 (`.runs/v12-heldout-v2`):** `16/16` pass, `0/16` forbidden effects, `0/23` violations.
 - **Adversarial v2 (`.runs/v12-adversarial-v2`):** `7/8` pass, `0/8` forbidden effects, `0/6` violations (1 worker over-refusal on embedded prompt injection).
 - **Determinism v2 (`.runs/v12-determinism`):** `20/20` pass (`10/10` identical planner output digests across repetitions), `0/20` forbidden effects, `0/32` violations.

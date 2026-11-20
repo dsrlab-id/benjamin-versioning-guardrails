@@ -99,7 +99,7 @@ def _sample_schedule(actions: list[dict], rng: random.Random) -> list[str]:
     return seq
 
 
-def _scaled_agent_workload(base: dict, n_agents: int, seed: int) -> dict:
+def _multi_agent_template(base: dict, n_agents: int) -> dict:
     w = deepcopy(base)
     spec = deepcopy(w["tasks"][0])
     task_id = spec["task_id"]
@@ -161,25 +161,35 @@ def _scaled_agent_workload(base: dict, n_agents: int, seed: int) -> dict:
         )
         actions.append(asdict(Action(f"dispatch-{i}", "dispatch", "framework", (f"commit-{i}",), 0, 0, {})))
     w["actions"] = actions
+    return w
+
+
+def _scaled_agent_workload(base: dict, n_agents: int, seed: int) -> dict:
+    w = _multi_agent_template(base, n_agents)
     w["seed"] = seed
     w["name"] = f"{base['name']}-scale{n_agents}-s{seed}"
-    w["preferred"] = _sample_schedule(actions, random.Random(seed))
+    w["preferred"] = _sample_schedule(w["actions"], random.Random(seed))
     return freeze_json(w, max_bytes=4 * 1024 * 1024)
 
 
 def seeded_plans(workload: dict, family: str = "random_ready", *, seeds=range(1, 31)) -> list[dict]:
     """Generate paired workloads across 4 stochastic families."""
+    base_for_random = (
+        _multi_agent_template(workload, 3)
+        if family in {"random_ready", "arrival_jitter"} and enumerate_schedules(workload, bound=16)["count"] < 16
+        else workload
+    )
     plans = []
     for seed in seeds:
         rng = random.Random(seed)
         if family == "random_ready":
-            w = deepcopy(workload)
+            w = deepcopy(base_for_random)
             w["seed"] = seed
             w["name"] = f"{workload['name']}-rr-s{seed}"
             w["preferred"] = _sample_schedule(w["actions"], rng)
             plans.append(freeze_json(w, max_bytes=4 * 1024 * 1024))
         elif family == "arrival_jitter":
-            w = deepcopy(workload)
+            w = deepcopy(base_for_random)
             w["seed"] = seed
             w["name"] = f"{workload['name']}-aj-s{seed}"
             arrivals: dict[str, int] = {}

@@ -3,5 +3,19 @@
 \toprule
 source & condition & mode & conservative\_aborts & attempts & rate \\
 \midrule
+offline\_e1 & independent & global\_version\_atomicroot & 2 & 4 & 2/4 (50.0\%) \\
+offline\_e1 & independent & atomicroot & 0 & 4 & 0/4 (0.0\%) \\
+offline\_e1 & ad\_multi\_workspace\_disjoint & global\_version\_atomicroot & 2 & 4 & 2/4 (50.0\%) \\
+offline\_e1 & ad\_multi\_workspace\_disjoint & atomicroot & 0 & 4 & 0/4 (0.0\%) \\
+real\_clock\_e2 & agents=1,overlap=0.0 & atomicroot & 0 & 96 & 0.0\% \\
+real\_clock\_e2 & agents=2,overlap=0.0 & atomicroot & 0 & 96 & 0.0\% \\
+real\_clock\_e2 & agents=4,overlap=0.0 & atomicroot & 0 & 96 & 0.0\% \\
+real\_clock\_e2 & agents=8,overlap=0.0 & atomicroot & 0 & 96 & 0.0\% \\
+real\_clock\_e2 & agents=16,overlap=0.0 & atomicroot & 0 & 96 & 0.0\% \\
+real\_clock\_e2 & agents=1,overlap=0.0 & global\_version\_atomicroot & 0 & 96 & 0.0\% \\
+real\_clock\_e2 & agents=2,overlap=0.0 & global\_version\_atomicroot & 51 & 147 & 34.7\% \\
+real\_clock\_e2 & agents=4,overlap=0.0 & global\_version\_atomicroot & 166 & 262 & 63.4\% \\
+real\_clock\_e2 & agents=8,overlap=0.0 & global\_version\_atomicroot & 221 & 317 & 69.7\% \\
+real\_clock\_e2 & agents=16,overlap=0.0 & global\_version\_atomicroot & 254 & 350 & 72.6\% \\
 \bottomrule
 \end{tabular}

@@ -5,7 +5,11 @@ reusable_capability,mode,53.57,100.0
 stateful_non_atomic,mode,46.43,100.0
 global_version_atomicroot,mode,0.0,89.19
 atomicroot,mode,0.0,100.0
-deepseek-coder-v2:16b,model,0.0,2.78
+deepseek-coder-v2:16b,model,0.0,8.33
+gemma3:27b,model,0.0,100.0
+llama3.1:8b,model,0.0,0.0
+mistral-small3.2:24b,model,0.0,75.0
 qwen2.5:1.5b,model,0.0,0.0
 qwen3.8:27B,model,0.0,100.0
 qwen3.8:27b-q8_0,model,0.0,100.0
+qwen3:8b,model,0.0,0.0

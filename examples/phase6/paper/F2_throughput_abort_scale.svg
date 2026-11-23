@@ -1,25 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="20" y="28" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111827">F2: Disjoint Scaling — Throughput (Left) &amp; Conservative Abort Rate (Right)</text>
-<line x1="60" y1="260" x2="350" y2="260" stroke="#9ca3af"/><line x1="60" y1="60" x2="60" y2="260" stroke="#9ca3af"/>
-<line x1="420" y1="260" x2="710" y2="260" stroke="#9ca3af"/><line x1="420" y1="60" x2="420" y2="260" stroke="#9ca3af"/>
-<text x="60.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">1</text>
-<text x="420.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">1</text>
-<text x="130.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">2</text>
-<text x="490.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">2</text>
-<text x="200.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">4</text>
-<text x="560.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">4</text>
-<text x="270.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">8</text>
-<text x="630.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">8</text>
-<text x="340.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">16</text>
-<text x="700.0" y="278" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">16</text>
-<polyline fill="none" stroke="#10b981" stroke-width="2.5" points="60.0,238.8 130.0,239.8 200.0,241.0 270.0,237.8 340.0,245.4"/>
-<polyline fill="none" stroke="#10b981" stroke-width="2.5" points="420.0,260.0 490.0,260.0 560.0,260.0 630.0,260.0 700.0,260.0"/>
-<polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="60.0,229.8 130.0,240.0 200.0,246.9 270.0,248.5 340.0,250.4"/>
-<polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="420.0,260.0 490.0,194.1 560.0,139.6 630.0,127.5 700.0,122.1"/>
-<polyline fill="none" stroke="#6b7280" stroke-width="2.5" points="60.0,70.0 130.0,188.3 200.0,211.8 270.0,229.2 340.0,236.5"/>
-<polyline fill="none" stroke="#6b7280" stroke-width="2.5" points="420.0,260.0 490.0,260.0 560.0,260.0 630.0,260.0 700.0,260.0"/>
-<text x="60" y="302" font-family="sans-serif" font-size="11" fill="#10b981">--- atomicroot (0% conservative abort)</text>
-<text x="310" y="302" font-family="sans-serif" font-size="11" fill="#ef4444">--- global_version_atomicroot</text>
-<text x="530" y="302" font-family="sans-serif" font-size="11" fill="#6b7280">--- no_guard</text>
+<text x="20" y="26" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111827">F2: Disjoint Scaling (Overlap=0.0) — Throughput &amp; Conservative Abort Rate</text>
+<text x="230" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">Throughput (ops/sec)</text>
+<text x="660" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">Conservative Freshness Abort Rate (%)</text>
+<line x1="75" y1="275" x2="395" y2="275" stroke="#9ca3af"/><line x1="75" y1="70" x2="75" y2="275" stroke="#9ca3af"/>
+<line x1="505" y1="275" x2="825" y2="275" stroke="#9ca3af"/><line x1="505" y1="70" x2="505" y2="275" stroke="#9ca3af"/>
+<line x1="75" y1="275.0" x2="395" y2="275.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="67" y="279.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0</text>
+<line x1="505" y1="275.0" x2="825" y2="275.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="497" y="279.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0%</text>
+<line x1="75" y1="225.0" x2="395" y2="225.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="67" y="229.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">62</text>
+<line x1="505" y1="225.0" x2="825" y2="225.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="497" y="229.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">25%</text>
+<line x1="75" y1="175.0" x2="395" y2="175.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="67" y="179.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">125</text>
+<line x1="505" y1="175.0" x2="825" y2="175.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="497" y="179.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">50%</text>
+<line x1="75" y1="125.0" x2="395" y2="125.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="67" y="129.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">188</text>
+<line x1="505" y1="125.0" x2="825" y2="125.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="497" y="129.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">75%</text>
+<line x1="75" y1="75.0" x2="395" y2="75.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="67" y="79.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">250</text>
+<line x1="505" y1="75.0" x2="825" y2="75.0" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="497" y="79.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">100%</text>
+<text x="90.0" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">1</text>
+<text x="520.0" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">1</text>
+<text x="162.5" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">2</text>
+<text x="592.5" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">2</text>
+<text x="235.0" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">4</text>
+<text x="665.0" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">4</text>
+<text x="307.5" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">8</text>
+<text x="737.5" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">8</text>
+<text x="380.0" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">16</text>
+<text x="810.0" y="292" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">16</text>
+<text x="235" y="310" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">Concurrent Worker Agents</text>
+<text x="665" y="310" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">Concurrent Worker Agents</text>
+<polyline fill="none" stroke="#10b981" stroke-width="2.2" points="90.0,245.3 162.5,249.4 235.0,252.0 307.5,255.6 380.0,264.3"/>
+<polyline fill="none" stroke="#10b981" stroke-width="2.2" points="520.0,275.0 592.5,275.0 665.0,275.0 737.5,275.0 810.0,275.0"/>
+<circle cx="90.0" cy="245.3" r="3.5" fill="#10b981"/>
+<circle cx="162.5" cy="249.4" r="3.5" fill="#10b981"/>
+<circle cx="235.0" cy="252.0" r="3.5" fill="#10b981"/>
+<circle cx="307.5" cy="255.6" r="3.5" fill="#10b981"/>
+<circle cx="380.0" cy="264.3" r="3.5" fill="#10b981"/>
+<circle cx="520.0" cy="275.0" r="3.5" fill="#10b981"/>
+<circle cx="592.5" cy="275.0" r="3.5" fill="#10b981"/>
+<circle cx="665.0" cy="275.0" r="3.5" fill="#10b981"/>
+<circle cx="737.5" cy="275.0" r="3.5" fill="#10b981"/>
+<circle cx="810.0" cy="275.0" r="3.5" fill="#10b981"/>
+<polyline fill="none" stroke="#ef4444" stroke-width="2.2" points="90.0,245.8 162.5,256.1 235.0,261.4 307.5,262.3 380.0,266.6"/>
+<polyline fill="none" stroke="#ef4444" stroke-width="2.2" points="520.0,275.0 592.5,201.4 665.0,152.5 737.5,141.9 810.0,134.3"/>
+<circle cx="90.0" cy="245.8" r="3.5" fill="#ef4444"/>
+<circle cx="162.5" cy="256.1" r="3.5" fill="#ef4444"/>
+<circle cx="235.0" cy="261.4" r="3.5" fill="#ef4444"/>
+<circle cx="307.5" cy="262.3" r="3.5" fill="#ef4444"/>
+<circle cx="380.0" cy="266.6" r="3.5" fill="#ef4444"/>
+<circle cx="520.0" cy="275.0" r="3.5" fill="#ef4444"/>
+<circle cx="592.5" cy="201.4" r="3.5" fill="#ef4444"/>
+<circle cx="665.0" cy="152.5" r="3.5" fill="#ef4444"/>
+<circle cx="737.5" cy="141.9" r="3.5" fill="#ef4444"/>
+<circle cx="810.0" cy="134.3" r="3.5" fill="#ef4444"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="90.0,245.2 162.5,248.8 235.0,251.9 307.5,255.5 380.0,264.0"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="520.0,275.0 592.5,275.0 665.0,275.0 737.5,275.0 810.0,275.0"/>
+<circle cx="90.0" cy="245.2" r="3.5" fill="#2563eb"/>
+<circle cx="162.5" cy="248.8" r="3.5" fill="#2563eb"/>
+<circle cx="235.0" cy="251.9" r="3.5" fill="#2563eb"/>
+<circle cx="307.5" cy="255.5" r="3.5" fill="#2563eb"/>
+<circle cx="380.0" cy="264.0" r="3.5" fill="#2563eb"/>
+<circle cx="520.0" cy="275.0" r="3.5" fill="#2563eb"/>
+<circle cx="592.5" cy="275.0" r="3.5" fill="#2563eb"/>
+<circle cx="665.0" cy="275.0" r="3.5" fill="#2563eb"/>
+<circle cx="737.5" cy="275.0" r="3.5" fill="#2563eb"/>
+<circle cx="810.0" cy="275.0" r="3.5" fill="#2563eb"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.2" points="90.0,101.9 162.5,223.6 235.0,240.7 307.5,252.1 380.0,262.9"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.2" points="520.0,275.0 592.5,275.0 665.0,275.0 737.5,275.0 810.0,275.0"/>
+<circle cx="90.0" cy="101.9" r="3.5" fill="#6b7280"/>
+<circle cx="162.5" cy="223.6" r="3.5" fill="#6b7280"/>
+<circle cx="235.0" cy="240.7" r="3.5" fill="#6b7280"/>
+<circle cx="307.5" cy="252.1" r="3.5" fill="#6b7280"/>
+<circle cx="380.0" cy="262.9" r="3.5" fill="#6b7280"/>
+<circle cx="520.0" cy="275.0" r="3.5" fill="#6b7280"/>
+<circle cx="592.5" cy="275.0" r="3.5" fill="#6b7280"/>
+<circle cx="665.0" cy="275.0" r="3.5" fill="#6b7280"/>
+<circle cx="737.5" cy="275.0" r="3.5" fill="#6b7280"/>
+<circle cx="810.0" cy="275.0" r="3.5" fill="#6b7280"/>
+<rect x="75" y="324" width="14" height="3" fill="#10b981"/><text x="94" y="330" font-family="sans-serif" font-size="11" fill="#111827">atomicroot (per-key CAS, 0% abort)</text>
+<rect x="305" y="324" width="14" height="3" fill="#ef4444"/><text x="324" y="330" font-family="sans-serif" font-size="11" fill="#111827">global_version_atomicroot</text>
+<rect x="505" y="324" width="14" height="3" fill="#2563eb"/><text x="524" y="330" font-family="sans-serif" font-size="11" fill="#111827">stateful_non_atomic</text>
+<rect x="680" y="324" width="14" height="3" fill="#6b7280"/><text x="699" y="330" font-family="sans-serif" font-size="11" fill="#111827">no_guard</text>
 </svg>

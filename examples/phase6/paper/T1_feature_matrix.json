@@ -129,7 +129,8 @@
     "scope",
     "single_use",
     "freshness",
-    "fallback"
+    "fallback",
+    "shared_protocol"
   ],
   "rows": [
     [
@@ -139,7 +140,8 @@
       "none",
       "mechanism ticket/nonce yes; reusable grant no",
       "none",
-      false
+      false,
+      "identity/outbox/dedupe active"
     ],
     [
       "stateless_per_action",
@@ -148,7 +150,8 @@
       "Phase 3.6 current relations",
       "mechanism ticket/nonce yes; reusable grant no",
       "none",
-      false
+      false,
+      "identity/outbox/dedupe active"
     ],
     [
       "reusable_capability",
@@ -157,7 +160,8 @@
       "signed frozen relation",
       "mechanism ticket/nonce yes; reusable grant no",
       "none",
-      false
+      false,
+      "identity/outbox/dedupe active"
     ],
     [
       "stateful_non_atomic",
@@ -166,7 +170,8 @@
       "Phase 3.6 current relations",
       "mechanism ticket/nonce yes; reusable grant no",
       "none",
-      false
+      false,
+      "identity/outbox/dedupe active"
     ],
     [
       "global_version_atomicroot",
@@ -175,7 +180,8 @@
       "Phase 3.6 current relations",
       "mechanism ticket/nonce yes; reusable grant no",
       "global policy version",
-      true
+      true,
+      "identity/outbox/dedupe active"
     ],
     [
       "atomicroot",
@@ -184,7 +190,8 @@
       "Phase 3.6 current relations",
       "mechanism ticket/nonce yes; reusable grant no",
       "concrete footprint CAS",
-      true
+      true,
+      "identity/outbox/dedupe active"
     ]
   ],
   "title": "T1: AtomicRoot Six-Mode Feature Matrix"

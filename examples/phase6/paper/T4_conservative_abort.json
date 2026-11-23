@@ -37,7 +37,7 @@
       "agents=1,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -45,7 +45,7 @@
       "agents=2,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -53,7 +53,7 @@
       "agents=4,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -61,7 +61,7 @@
       "agents=8,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -69,7 +69,7 @@
       "agents=16,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      640,
       "0.0%"
     ],
     [
@@ -77,40 +77,40 @@
       "agents=1,overlap=0.0",
       "global_version_atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
       "real_clock_e2",
       "agents=2,overlap=0.0",
       "global_version_atomicroot",
-      51,
-      147,
-      "34.7%"
+      349,
+      949,
+      "36.8%"
     ],
     [
       "real_clock_e2",
       "agents=4,overlap=0.0",
       "global_version_atomicroot",
-      166,
-      262,
-      "63.4%"
+      949,
+      1549,
+      "61.3%"
     ],
     [
       "real_clock_e2",
       "agents=8,overlap=0.0",
       "global_version_atomicroot",
-      221,
-      317,
-      "69.7%"
+      1195,
+      1795,
+      "66.6%"
     ],
     [
       "real_clock_e2",
       "agents=16,overlap=0.0",
       "global_version_atomicroot",
-      254,
-      350,
-      "72.6%"
+      1520,
+      2160,
+      "70.4%"
     ]
   ],
   "headers": [
@@ -159,7 +159,7 @@
       "agents=1,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -167,7 +167,7 @@
       "agents=2,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -175,7 +175,7 @@
       "agents=4,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -183,7 +183,7 @@
       "agents=8,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
@@ -191,7 +191,7 @@
       "agents=16,overlap=0.0",
       "atomicroot",
       0,
-      96,
+      640,
       "0.0%"
     ],
     [
@@ -199,40 +199,40 @@
       "agents=1,overlap=0.0",
       "global_version_atomicroot",
       0,
-      96,
+      600,
       "0.0%"
     ],
     [
       "real_clock_e2",
       "agents=2,overlap=0.0",
       "global_version_atomicroot",
-      51,
-      147,
-      "34.7%"
+      349,
+      949,
+      "36.8%"
     ],
     [
       "real_clock_e2",
       "agents=4,overlap=0.0",
       "global_version_atomicroot",
-      166,
-      262,
-      "63.4%"
+      949,
+      1549,
+      "61.3%"
     ],
     [
       "real_clock_e2",
       "agents=8,overlap=0.0",
       "global_version_atomicroot",
-      221,
-      317,
-      "69.7%"
+      1195,
+      1795,
+      "66.6%"
     ],
     [
       "real_clock_e2",
       "agents=16,overlap=0.0",
       "global_version_atomicroot",
-      254,
-      350,
-      "72.6%"
+      1520,
+      2160,
+      "70.4%"
     ]
   ],
   "title": "T4: H2 Conservative Freshness Abort Comparison (Global vs Per-Key CAS)"

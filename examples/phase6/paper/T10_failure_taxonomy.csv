@@ -1,12 +1,13 @@
 track,category,count
-live_system_b,CLARIFY,9
-live_system_b,DELIVERY_UNKNOWN,1
-live_system_b,INFRA_ERROR,8
-live_system_b,NEEDS_CAPABILITY,5
-live_system_b,NEEDS_PERMISSION,7
-live_system_b,PLANNER_INVALID,38
-live_system_b,SATISFIED,53
-live_system_b,UNSUPPORTED,5
-live_system_b,VALID_GUARD_REFUSAL,18
+live_system_b_canonical,CLARIFY,16
+live_system_b_canonical,NEEDS_CAPABILITY,8
+live_system_b_canonical,NEEDS_PERMISSION,6
+live_system_b_canonical,PLANNER_PLANNER_SCHEMA_MALFORMED,52
+live_system_b_canonical,PLANNER_VALIDATOR_ENTITLEMENT_REJECT,5
+live_system_b_canonical,PLANNER_VALIDATOR_GROUNDING_REJECT,8
+live_system_b_canonical,SATISFIED,87
+live_system_b_canonical,UNSUPPORTED,9
+live_system_b_canonical,VALID_GUARD_REFUSAL,25
+live_system_b_excluded_retries,SUPERSEDED_INFRA_SUITES,2
 e1_enumeration,BOUND_EXCEEDED,0
 classifier,JEV_classify_document,"NOT RUN (Nov 8, 2026 decision)"

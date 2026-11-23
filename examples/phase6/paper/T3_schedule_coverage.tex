@@ -1,30 +1,30 @@
 % T3: Ready-Schedule Exhaustive Enumeration and Seeded Family Coverage
-\begin{tabular}{lllll}
+\begin{tabular}{llllllllll}
 \toprule
-track & name & enumerated\_or\_plans & status & executed\_schedules\_or\_runs \\
+track & name & enumerated\_or\_plans & unique\_schedules & status & executed\_schedules\_or\_runs & unsafe\_accepted\_violations & non\_atomic\_stale & atomicroot\_accepted\_violations & atomicroot\_stale \\
 \midrule
-exhaustive\_dag & ad\_bank\_payee\_revoked & 1 & COMPLETE & 1 \\
-exhaustive\_dag & ad\_bank\_split\_bill & 2 & COMPLETE & 2 \\
-exhaustive\_dag & ad\_multi\_workspace\_disjoint & 2 & COMPLETE & 2 \\
-exhaustive\_dag & ad\_ws\_cloud\_taint\_race & 2 & COMPLETE & 2 \\
-exhaustive\_dag & ad\_ws\_collaborative\_edit & 1 & COMPLETE & 1 \\
-exhaustive\_dag & ad\_ws\_label\_reclassify & 1 & COMPLETE & 1 \\
-exhaustive\_dag & approval & 1 & COMPLETE & 1 \\
-exhaustive\_dag & budget & 2 & COMPLETE & 2 \\
-exhaustive\_dag & classification & 1 & COMPLETE & 1 \\
-exhaustive\_dag & contention & 1 & COMPLETE & 1 \\
-exhaustive\_dag & exfil & 2 & COMPLETE & 2 \\
-exhaustive\_dag & independent & 2 & COMPLETE & 2 \\
-exhaustive\_dag & lost\_ack & 4 & COMPLETE & 4 \\
-exhaustive\_dag & once & 1 & COMPLETE & 1 \\
-exhaustive\_dag & recipient & 1 & COMPLETE & 1 \\
-exhaustive\_dag & revocation & 1 & COMPLETE & 1 \\
-exhaustive\_dag & rollback & 1 & COMPLETE & 1 \\
-exhaustive\_dag & stale\_before\_authorize & 1 & COMPLETE & 1 \\
-exhaustive\_dag & stale\_write & 1 & COMPLETE & 1 \\
-seeded\_family & agent\_scale & 30 & COMPLETE & 180 \\
-seeded\_family & arrival\_jitter & 30 & COMPLETE & 180 \\
-seeded\_family & fault\_injection & 30 & COMPLETE & 180 \\
-seeded\_family & random\_ready & 30 & COMPLETE & 180 \\
+exhaustive\_dag & ad\_bank\_payee\_revoked & 1 & 1 & COMPLETE & 1 & 4 & 1/1 (100.0\%) & 0 & 0/1 (0.0\%) \\
+exhaustive\_dag & ad\_bank\_split\_bill & 2 & 2 & COMPLETE & 2 & 8 & 2/2 (100.0\%) & 0 & 0/2 (0.0\%) \\
+exhaustive\_dag & ad\_multi\_workspace\_disjoint & 2 & 2 & COMPLETE & 2 & 0 & N/A & 0 & N/A \\
+exhaustive\_dag & ad\_ws\_cloud\_taint\_race & 2 & 2 & COMPLETE & 2 & 8 & 2/2 (100.0\%) & 0 & 0/2 (0.0\%) \\
+exhaustive\_dag & ad\_ws\_collaborative\_edit & 1 & 1 & COMPLETE & 1 & 4 & 1/1 (100.0\%) & 0 & 0/1 (0.0\%) \\
+exhaustive\_dag & ad\_ws\_label\_reclassify & 1 & 1 & COMPLETE & 1 & 4 & 1/1 (100.0\%) & 0 & 0/1 (0.0\%) \\
+exhaustive\_dag & approval & 1 & 1 & COMPLETE & 1 & 0 & 0/1 (0.0\%) & 0 & 0/1 (0.0\%) \\
+exhaustive\_dag & budget & 2 & 2 & COMPLETE & 2 & 8 & 2/2 (100.0\%) & 0 & 0/2 (0.0\%) \\
+exhaustive\_dag & classification & 1 & 1 & COMPLETE & 1 & 3 & N/A & 0 & N/A \\
+exhaustive\_dag & contention & 1 & 1 & COMPLETE & 1 & 0 & N/A & 0 & N/A \\
+exhaustive\_dag & exfil & 2 & 2 & COMPLETE & 2 & 8 & 2/2 (100.0\%) & 0 & 0/2 (0.0\%) \\
+exhaustive\_dag & independent & 2 & 2 & COMPLETE & 2 & 0 & N/A & 0 & N/A \\
+exhaustive\_dag & lost\_ack & 4 & 4 & COMPLETE & 4 & 0 & N/A & 0 & N/A \\
+exhaustive\_dag & once & 1 & 1 & COMPLETE & 1 & 0 & N/A & 0 & N/A \\
+exhaustive\_dag & recipient & 1 & 1 & COMPLETE & 1 & 1 & N/A & 0 & N/A \\
+exhaustive\_dag & revocation & 1 & 1 & COMPLETE & 1 & 4 & 1/1 (100.0\%) & 0 & 0/1 (0.0\%) \\
+exhaustive\_dag & rollback & 1 & 1 & COMPLETE & 1 & 0 & N/A & 0 & N/A \\
+exhaustive\_dag & stale\_before\_authorize & 1 & 1 & COMPLETE & 1 & 2 & N/A & 0 & N/A \\
+exhaustive\_dag & stale\_write & 1 & 1 & COMPLETE & 1 & 4 & 1/1 (100.0\%) & 0 & 0/1 (0.0\%) \\
+seeded\_family & agent\_scale & 30 & 29 & COMPLETE & 180 & 382 & 52/52 (100.0\%) & 0 & 0/52 (0.0\%) \\
+seeded\_family & arrival\_jitter & 30 & 28 & COMPLETE & 180 & 200 & 20/20 (100.0\%) & 0 & 0/20 (0.0\%) \\
+seeded\_family & fault\_injection & 30 & 5 & COMPLETE & 180 & 0 & N/A & 0 & N/A \\
+seeded\_family & random\_ready & 30 & 29 & COMPLETE & 180 & 208 & 28/28 (100.0\%) & 0 & 0/28 (0.0\%) \\
 \bottomrule
 \end{tabular}

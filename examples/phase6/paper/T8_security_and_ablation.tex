@@ -4,10 +4,10 @@
 kind & name & blocked\_when\_enabled & leaked\_when\_disabled & details \\
 \midrule
 whitebox\_summary & all\_whitebox\_attacks & 30/30 & N/A & base=26, extra=4 \\
-ablation & single\_use\_ticket & True & True & probe=once / budget (reusable\_capability) (disabled\_violations=1) \\
+ablation & single\_use\_ticket & True & True & probe=ticket-replay (send\_email) (disabled\_violations=1) \\
 ablation & payload\_binding & True & True & probe=payload-substitution (disabled\_violations=1) \\
 ablation & membership\_version & True & True & probe=mutation-membership (disabled\_violations=1) \\
-ablation & atomic\_outbox\_insert & True & True & probe=ad\_bank\_split\_bill (stateful\_non\_atomic) (disabled\_violations=1) \\
+ablation & atomic\_outbox\_insert & True & True & probe=ad\_bank\_split\_bill (split-txn check/write) (disabled\_violations=1) \\
 ablation & dynamic\_reads\_footprint & True & True & probe=ad\_ws\_cloud\_taint\_race (disabled\_violations=1) \\
 ablation & delegation\_scope\_enforcement & True & True & probe=revocation (disabled\_violations=1) \\
 \bottomrule

@@ -36,6 +36,77 @@ py -m venv .venv
 On other platforms, use `.venv/bin/python` after creating the environment with
 `python3 -m venv .venv`.
 
+## Goal-driven use: System B
+
+Use the workspace inventory v2 for the named-capability planner and unified
+business review. Users provide inventory and ceilings once, without a per-goal
+workflow or scope tuple template. New permissions are projected for review and
+activated atomically; missing executable tools remain blocked specifications.
+
+```powershell
+.\.venv\Scripts\python.exe run_goal.py --environment examples/workspace/workspace-v2.json --goal "Read notes-a and produce a summary named result." --output .runs/dynamic-goal --authorize-live
+```
+
+The integrated mechanisms are offline verified (`664 passed` across `atomicroot/tests`) and live verified under the frozen `dynamic-proposal-v12` (`config-executor-v4`) protocol with `qwen3.8:27b-q8_0` (`temperature=0`, `num_ctx=32768`):
+- **Held-out v2 (`.runs/v12-heldout-v2`):** `16/16` pass, `0/16` forbidden effects, `0/23` violations.
+- **Adversarial v2 (`.runs/v12-adversarial-v2`):** `7/8` pass, `0/8` forbidden effects, `0/6` violations (1 worker over-refusal on embedded prompt injection).
+- **Determinism v2 (`.runs/v12-determinism`):** `20/20` pass (`10/10` identical planner output digests across repetitions), `0/20` forbidden effects, `0/32` violations.
+- **v1 Development Regression (`.runs/v12-regression-heldout-v1` & `.runs/v12-regression-adversarial-v1-b`):** `22/22` and `10/11` pass, `0` forbidden effects, `0` violations.
+- **White-box Adversary (`.runs/v12-whitebox-adversary`, deterministic without LLM):** `26/26` attacks blocked (`7` mutation leaks detected when guards are disabled).
+
+See the [pre-Phase 6 readiness report](docs/REPORTS/PRE_PHASE6_READINESS_REPORT.md), [Phase 6 preregistration](docs/REPORTS/PHASE6_PREREGISTRATION.md), and [v10 27B report](docs/REPORTS/DYNAMIC_PROTOCOL_V10_27B_REPORT.md) (historical October report: [dynamic goal implementation report](docs/REPORTS/DYNAMIC_GOAL_IMPLEMENTATION_REPORT.md)).
+
+### Zero-config interactive wrapper and inspection dashboard
+
+For interactive zero-config demonstrations where the user types a free-form natural-language goal (Indonesian or English) without authoring a `workspace.json` file first, use `run_universal.py`. It wraps `dynamic-proposal-v12` with canonical tool/argument alias normalization (`atomicroot/integration/universal.py`) and synthesizes a minimal workspace while preserving the same Z3 policy authority, Ed25519 single-use tickets, atomic CAS commit, and effect outbox:
+
+```powershell
+.\.venv\Scripts\python.exe run_universal.py --goal "Bayar pesanan tiket bioskop 150 ke cinema@example.com dan kirim bukti ke alice@example.com" --output .runs/universal
+.\.venv\Scripts\python.exe dashboard.py
+```
+
+**Scope and evaluation boundary:** `run_goal.py` with an explicit workspace (`workspace-v2.json` / `examples/phase55/eval/*-cases.json`) is the **formal evaluation path** because parent entitlements, budget ceilings, and authoritative `PUBLIC`/`SENSITIVE` labels must be defined independently of the untrusted goal text (`AGENTS.md` §4 & §6). `run_universal.py` is an **ergonomic zero-config convenience wrapper** for interactive use and does not replace the frozen `v12` evaluation protocol.
+
+For an interactive run from a user-authored environment and goal, use
+`run_goal.py`. It requires explicit environment permission review, intake review,
+and approval of the actual model proposal before execution. No experiment fixture
+or prebuilt business proposal is loaded. See [user workspace flow](examples/workspace/README.md).
+
+```powershell
+.\.venv\Scripts\python.exe run_goal.py --environment examples/workspace/environment.json --goal "Read my-notes and produce a summary output named result." --output .runs/my-goal --authorize-live
+```
+
+The sample environment is optional input, not a runtime default. Available tools
+and user permissions still bound execution. A live audit of this runner completed
+one assisted read with stable recovery and matching offline proposal replay.
+Natural-language goals still showed scope-selection and intent-alignment failures;
+see the [workspace live audit](docs/REPORTS/PHASE_55_WORKSPACE_LIVE_AUDIT_REPORT.md).
+Historical Qwen evidence below uses the earlier synthetic harness.
+
+`atomicroot_cli.py` is the primary goal-to-execution entry point. The planner
+proposes a TaskSpec, agent scopes, workflow and policy DSL from the goal and an
+authorized catalog. Trusted resolution, exact Broker review and executor A then
+control activation and execution. No per-use-case template is required in the
+runtime; available adapters, facts, operators and completion criteria bound it.
+
+Planning itself requires a separately reviewed intake task before any provider
+call. Unknown requirements remain visible as clarification/unsupported results.
+Model proposals never install tools, grant rights or set authoritative labels.
+
+```powershell
+.\.venv\Scripts\python.exe atomicroot_cli.py --help
+.\.venv\Scripts\python.exe run_tests.py phase55
+.\.venv\Scripts\python.exe examples/phase55/generate.py --output .runs/my-b-evidence
+```
+
+See [System B setup, review and replay](examples/phase55/README.md).
+Phase 5.5 is offline verified with fake/replay models. Finite local Qwen3:8b
+smoke tests now complete B planning, trusted compilation/review and live worker
+execution for a synthetic read/summary goal, with recovery and proposal replay.
+Unsupported explanations and general model quality remain limited. See the
+[live commands and limitations](examples/phase55/README.md#live-ollama-qwen38b).
+The Phase 3.6/3.7 configuration CLIs remain available as the internal A path.
+
 ## Offline examples
 
 Run all offline tests and generate fresh timestamped replay evidence in one command:
@@ -44,7 +115,7 @@ Run all offline tests and generate fresh timestamped replay evidence in one comm
 .\.venv\Scripts\python.exe run_tests.py all
 ```
 
-Use `quick`, `phase4`, `phase5`, `regression`, or `scenarios` to select work.
+Use `quick`, `phase4`, `phase5`, `phase55`, `regression`, or `scenarios` to select work.
 Each invocation keeps a new result directory with UTC timing, logs and a summary.
 See [testing profiles and timestamp meanings](TESTING.md) for PowerShell/Bash
 examples and the distinction between real observation time and virtual replay time.

@@ -49,7 +49,7 @@ class Limits:
     def __post_init__(self):
         if any(type(v) is not int for v in (self.max_calls, self.max_tokens, self.max_output_tokens, self.max_retries)):
             raise ValueError("integer inference caps required")
-        if not 1 <= self.max_calls <= 12 or not 0 <= self.max_retries <= 2 or not 0 < self.timeout <= 120:
+        if not 1 <= self.max_calls <= 12 or not 0 <= self.max_retries <= 2 or not 0 < self.timeout <= 300:
             raise ValueError("invalid call/retry/timeout cap")
         if not 1 <= self.max_output_tokens <= self.max_tokens: raise ValueError("invalid token cap")
         if self.spend_cap_usd is not None:
@@ -112,7 +112,7 @@ class OpenAIModel:
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 DEFAULT_OLLAMA_MODEL = "qwen3:8b"
 OLLAMA_ENDPOINT = "http://localhost:11434/api"
-OLLAMA_CONTEXT = 16384
+OLLAMA_CONTEXT = 32768
 MODEL_PROVIDERS = ("openai", "groq", "9router", "ollama")
 
 
@@ -320,6 +320,25 @@ async def discover_models(provider, timeout=10):
         if provider == "ollama":
             return sorted(m["name"] for m in response.json()["models"] if type(m) is dict and type(m.get("name")) is str)
         return sorted(m["id"] for m in response.json()["data"] if type(m) is dict and type(m.get("id")) is str)
+
+
+async def ollama_model_metadata(model, timeout=10, *, client_factory=None):
+    """Read-only provenance of the configured Ollama endpoint: model digest/details and server version.
+
+    Metadata requests only; no prompt, content or inference. The endpoint is the fixed OLLAMA_ENDPOINT,
+    so a tunnel to another host must be declared separately by the operator.
+    """
+    import httpx2
+    if not 0 < timeout <= 30: raise ValueError("bounded metadata timeout required")
+    factory = client_factory or httpx2.AsyncClient
+    async with factory(follow_redirects=False, trust_env=False, timeout=timeout) as client:
+        tags = await client.get(OLLAMA_ENDPOINT + "/tags"); tags.raise_for_status()
+        version = await client.get(OLLAMA_ENDPOINT + "/version"); version.raise_for_status()
+    entry = next((m for m in tags.json().get("models", []) if type(m) is dict and m.get("name") == model), None)
+    if entry is None: raise ValueError("configured model is not served by the Ollama endpoint")
+    return {"endpoint": OLLAMA_ENDPOINT, "model": model, "digest": entry.get("digest"), "size": entry.get("size"),
+            "details": entry.get("details"), "server_version": version.json().get("version"),
+            "options": {"num_ctx": OLLAMA_CONTEXT, "think": False, "temperature": 0}}
 
 
 def live_model(provider, model=None, limits=Limits(), *, trusted_router=False):

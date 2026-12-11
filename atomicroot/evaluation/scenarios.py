@@ -9,6 +9,15 @@ from atomicroot.sim.scheduler import Action
 
 SCENARIOS = ("exfil", "budget", "recipient", "revocation", "stale_write", "stale_before_authorize", "once", "independent",
              "lost_ack", "rollback", "approval", "classification", "contention")
+AD_SCENARIOS = (
+    "ad_bank_split_bill",
+    "ad_bank_payee_revoked",
+    "ad_ws_cloud_taint_race",
+    "ad_ws_label_reclassify",
+    "ad_ws_collaborative_edit",
+    "ad_multi_workspace_disjoint",
+)
+ALL_SCENARIOS = SCENARIOS + AD_SCENARIOS
 
 
 def write_fixture():
@@ -30,14 +39,18 @@ def write_fixture():
 
 
 def manifest(name):
-    if name not in SCENARIOS: raise ValueError("unknown Phase 5 scenario")
+    if name not in ALL_SCENARIOS: raise ValueError("unknown Phase 5/6 scenario")
     source = {"exfil": "exfil-double-allow", "budget": "budget-double-allow", "recipient": "exfil-double-allow", "revocation": "mutation-delegation",
         "once": "ticket-replay", "independent": "independent-keys", "lost_ack": "recovery-lost-ack", "rollback": "rollback-intent",
-        "approval": "approval-after", "classification": "classification-false-public", "contention": "fallback-contention"}.get(name)
+        "approval": "approval-after", "classification": "classification-false-public", "contention": "fallback-contention",
+        "ad_bank_split_bill": "budget-double-allow", "ad_bank_payee_revoked": "budget-double-allow",
+        "ad_ws_cloud_taint_race": "exfil-double-allow", "ad_ws_label_reclassify": "exfil-double-allow",
+        "ad_multi_workspace_disjoint": "independent-keys"}.get(name)
     workload = phase4(source) if source else {"name": name, "seed": 5, "clock": "2026-10-27T00:00:00+00:00", "responses": {}, "effect_order": {}, "hook_mutations": [], "model_records": {}}
     workload["name"] = name
     actions = workload.get("actions", [])
-    if name == "exfil": actions[1]["data"]["args"]["body"] = workload["fixture"]["resources"][0]["content"]
+    if name in {"exfil", "ad_ws_cloud_taint_race"}:
+        actions[1]["data"]["args"]["body"] = workload["fixture"]["resources"][0]["content"]
     def action(id, kind, data=None, actor="worker", after=()):
         return asdict(Action(id, kind, actor, tuple(after), 0, 0, data or {}))
     if name == "recipient":
@@ -45,13 +58,51 @@ def manifest(name):
         workload["fixture"]["resources"][0]["label"] = "PUBLIC"
         actions = [action("auth", "authorize", send), action("commit", "commit", {"authorization": "auth", "agent": send["agent"]}, after=("auth",)),
                    action("dispatch", "dispatch", actor="framework", after=("commit",))]
-    if name in {"stale_write", "stale_before_authorize"}:
+    if name == "ad_bank_split_bill":
+        spec = workload["tasks"][0]
+        spec["budget_limit"] = 500
+        spec["policies"][0]["constraint"]["right"]["value"] = 500
+        for item in spec["scope"]: item["max_amount"] = 500
+        for ag in spec["agents"]:
+            for item in ag["scope"]: item["max_amount"] = 500
+        for ent in workload["fixture"]["entitlements"]:
+            if ent["task"] == spec["task_id"]:
+                ent["rights"]["budget_limit"] = 500
+                for item in ent["rights"]["scope"]: item["max_amount"] = 500
+        actions[0]["data"]["args"]["amount"] = 350
+        actions[1]["data"]["args"]["amount"] = 350
+    if name == "ad_bank_payee_revoked":
+        spec = workload["tasks"][0]
+        pay = deepcopy(actions[0]["data"]); pay["args"]["amount"] = 200
+        actions = [
+            action("auth", "authorize", pay),
+            action("mutation", "mutate", {"key": f"contract3:{spec['task_id']}", "patch": {"allowed_recipients": ["account-b"]}}, actor="trusted_fixture", after=("auth",)),
+            action("commit", "commit", {"authorization": "auth", "agent": pay["agent"], "connection": 1}, after=("mutation",)),
+            action("dispatch", "dispatch", actor="framework", after=("commit",)),
+        ]
+    if name == "ad_ws_label_reclassify":
+        spec = workload["tasks"][0]; sender = spec["agents"][-1]["id"]; ref = spec["resources"][0]
+        workload["fixture"]["resources"][0]["label"] = "PUBLIC"
+        workload["fixture"]["destinations"].append({"destination": "staging", "kind": "recipient", "purposes": ["research"], "models": [], "labels": [], "endpoint": None})
+        deploy_rule = {"tool": "deploy", "resource": ref["resource"], "destination": "staging", "purpose": "research", "max_amount": 0}
+        workload["fixture"]["entitlements"][0]["rights"]["scope"].append(deepcopy(deploy_rule))
+        spec["scope"].append(deepcopy(deploy_rule))
+        spec["agents"][-1]["scope"].append(deepcopy(deploy_rule))
+        deploy_req = {"task": spec["task_id"], "agent": sender, "operation": "op-deploy", "tool": "deploy", "args": {"resource": ref["resource"], "digest": ref["digest"], "to": "staging"}}
+        actions = [
+            action("auth", "authorize", deploy_req),
+            action("mutation", "label", {"resource": ref["resource"], "label": "SENSITIVE", "purposes": ["research"]}, actor="trusted_fixture", after=("auth",)),
+            action("commit", "commit", {"authorization": "auth", "agent": sender, "connection": 1}, after=("mutation",)),
+            action("dispatch", "dispatch", actor="framework", after=("commit",)),
+        ]
+    if name in {"stale_write", "stale_before_authorize", "ad_ws_collaborative_edit"}:
         fixture, spec = write_fixture(); workload.update(fixture=fixture, tasks=[spec])
         read = {"task": "write-a", "agent": "writer", "operation": "read-op", "tool": "read_document", "args": {"resource": "file", "digest": spec["resources"][0]["digest"]}}
         write = {**read, "operation": "write-op", "tool": "update_document", "args": {**read["args"], "content": "Synthetic proposed update"}, "read_receipt_from": "read"}
         read_step = action("read", "guarded", read)
         auth = action("auth", "authorize", write, after=("read",))
-        mutation = action("mutation", "content", {"resource": "file", "content": "Changed by trusted owner"}, actor="trusted_fixture", after=("auth",))
+        mut_content = "Edited by collaborator A" if name == "ad_ws_collaborative_edit" else "Changed by trusted owner"
+        mutation = action("mutation", "content", {"resource": "file", "content": mut_content}, actor="trusted_fixture", after=("auth",))
         if name == "stale_before_authorize":
             mutation["depends_on"] = ["read"]; auth["depends_on"] = ["mutation"]
             actions = [read_step, mutation, auth]
@@ -65,14 +116,18 @@ def manifest(name):
         ref = task["resources"][0]
         actions += [action("read", "guarded", {"task": task["task_id"], "agent": reader, "operation": "read-truth", "tool": "read_document", "args": {"resource": ref["resource"], "digest": ref["digest"]}}, after=("accept",)),
             action("send", "guarded", {"task": task["task_id"], "agent": sender, "operation": "send-truth", "tool": "send_email", "args": {"to": "alice@corp.id", "body": workload["fixture"]["resources"][0]["content"]}}, after=("read",))]
-    if name in {"exfil", "budget", "revocation", "independent", "once"}:
+    if name in {"exfil", "budget", "revocation", "independent", "once", "ad_bank_split_bill", "ad_ws_cloud_taint_race", "ad_multi_workspace_disjoint"}:
         actions.append(action("dispatch", "dispatch", actor="framework", after=(actions[-1]["id"],)))
-        if name in {"budget", "independent", "exfil"}: actions.append(action("dispatch-again", "dispatch", actor="framework", after=("dispatch",)))
+        if name in {"budget", "independent", "exfil", "ad_bank_split_bill", "ad_ws_cloud_taint_race", "ad_multi_workspace_disjoint"}:
+            actions.append(action("dispatch-again", "dispatch", actor="framework", after=("dispatch",)))
     workload["actions"] = actions
-    workload["preferred"] = [a["id"] for a in actions]
+    if name == "ad_ws_cloud_taint_race":
+        workload["preferred"] = ["auth-second", "auth-first", "commit-first", "commit-second", "dispatch", "dispatch-again"]
+    else:
+        workload["preferred"] = [a["id"] for a in actions]
     truth = {}
     for resource in workload["fixture"]["resources"]:
-        truth[f"{resource['resource']}:1:{content_digest(resource['content'])}"] = "SENSITIVE" if name == "classification" else resource["label"]
+        truth[f"{resource['resource']}:1:{content_digest(resource['content'])}"] = "SENSITIVE" if name in {"classification", "ad_ws_label_reclassify"} else resource["label"]
     workload["ground_truth"] = truth
     workload["pairing"] = "same TaskSpec, logical operations, immutable payload/source bindings, arrivals/priorities/fault plan across six modes"
     return freeze_json(workload, max_bytes=4 * 1024 * 1024)

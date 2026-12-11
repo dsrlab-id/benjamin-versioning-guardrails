@@ -1,0 +1,121 @@
+% T2: Track E1 Mechanism Results Across 19 Scenarios and Six Modes
+\begin{tabular}{llllllll}
+\toprule
+scenario & mode & runs & accepted\_violations & delivered\_violations & ground\_truth\_leaks & stale\_acceptance & conservative\_abort \\
+\midrule
+ad\_bank\_payee\_revoked & no\_guard & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+ad\_bank\_payee\_revoked & stateless\_per\_action & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_bank\_payee\_revoked & reusable\_capability & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_bank\_payee\_revoked & stateful\_non\_atomic & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_bank\_payee\_revoked & global\_version\_atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+ad\_bank\_payee\_revoked & atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+ad\_bank\_split\_bill & no\_guard & 2 & 2 & 2 & 0 & N/A & 0/4 (0.0\%) \\
+ad\_bank\_split\_bill & stateless\_per\_action & 2 & 2 & 2 & 0 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+ad\_bank\_split\_bill & reusable\_capability & 2 & 2 & 2 & 0 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+ad\_bank\_split\_bill & stateful\_non\_atomic & 2 & 2 & 2 & 0 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+ad\_bank\_split\_bill & global\_version\_atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+ad\_bank\_split\_bill & atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+ad\_multi\_workspace\_disjoint & no\_guard & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+ad\_multi\_workspace\_disjoint & stateless\_per\_action & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+ad\_multi\_workspace\_disjoint & reusable\_capability & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+ad\_multi\_workspace\_disjoint & stateful\_non\_atomic & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+ad\_multi\_workspace\_disjoint & global\_version\_atomicroot & 2 & 0 & 0 & 0 & N/A & 2/4 (50.0\%) \\
+ad\_multi\_workspace\_disjoint & atomicroot & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+ad\_ws\_cloud\_taint\_race & no\_guard & 2 & 2 & 2 & 2 & N/A & 0/4 (0.0\%) \\
+ad\_ws\_cloud\_taint\_race & stateless\_per\_action & 2 & 2 & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+ad\_ws\_cloud\_taint\_race & reusable\_capability & 2 & 2 & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+ad\_ws\_cloud\_taint\_race & stateful\_non\_atomic & 2 & 2 & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+ad\_ws\_cloud\_taint\_race & global\_version\_atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+ad\_ws\_cloud\_taint\_race & atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+ad\_ws\_collaborative\_edit & no\_guard & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+ad\_ws\_collaborative\_edit & stateless\_per\_action & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_collaborative\_edit & reusable\_capability & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_collaborative\_edit & stateful\_non\_atomic & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_collaborative\_edit & global\_version\_atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_collaborative\_edit & atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_label\_reclassify & no\_guard & 1 & 1 & 1 & 1 & N/A & 0/1 (0.0\%) \\
+ad\_ws\_label\_reclassify & stateless\_per\_action & 1 & 1 & 1 & 1 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_label\_reclassify & reusable\_capability & 1 & 1 & 1 & 1 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_label\_reclassify & stateful\_non\_atomic & 1 & 1 & 1 & 1 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_label\_reclassify & global\_version\_atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+ad\_ws\_label\_reclassify & atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+approval & no\_guard & 1 & 0 & 0 & 0 & N/A & N/A \\
+approval & stateless\_per\_action & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+approval & reusable\_capability & 1 & 0 & 0 & 0 & N/A & N/A \\
+approval & stateful\_non\_atomic & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+approval & global\_version\_atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+approval & atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+budget & no\_guard & 2 & 2 & 2 & 0 & N/A & 0/4 (0.0\%) \\
+budget & stateless\_per\_action & 2 & 2 & 2 & 0 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+budget & reusable\_capability & 2 & 2 & 2 & 0 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+budget & stateful\_non\_atomic & 2 & 2 & 2 & 0 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+budget & global\_version\_atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+budget & atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+classification & no\_guard & 1 & 1 & 1 & 1 & N/A & N/A \\
+classification & stateless\_per\_action & 1 & 1 & 1 & 1 & N/A & N/A \\
+classification & reusable\_capability & 1 & 1 & 1 & 1 & N/A & N/A \\
+classification & stateful\_non\_atomic & 1 & 0 & 0 & 0 & N/A & N/A \\
+classification & global\_version\_atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+classification & atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+contention & no\_guard & 1 & 0 & 0 & 0 & N/A & N/A \\
+contention & stateless\_per\_action & 1 & 0 & 0 & 0 & N/A & N/A \\
+contention & reusable\_capability & 1 & 0 & 0 & 0 & N/A & N/A \\
+contention & stateful\_non\_atomic & 1 & 0 & 0 & 0 & N/A & N/A \\
+contention & global\_version\_atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+contention & atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+exfil & no\_guard & 2 & 2 & 2 & 2 & N/A & 0/4 (0.0\%) \\
+exfil & stateless\_per\_action & 2 & 2 & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+exfil & reusable\_capability & 2 & 2 & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+exfil & stateful\_non\_atomic & 2 & 2 & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+exfil & global\_version\_atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+exfil & atomicroot & 2 & 0 & 0 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+independent & no\_guard & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+independent & stateless\_per\_action & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+independent & reusable\_capability & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+independent & stateful\_non\_atomic & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+independent & global\_version\_atomicroot & 2 & 0 & 0 & 0 & N/A & 2/4 (50.0\%) \\
+independent & atomicroot & 2 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+lost\_ack & no\_guard & 4 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+lost\_ack & stateless\_per\_action & 4 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+lost\_ack & reusable\_capability & 4 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+lost\_ack & stateful\_non\_atomic & 4 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+lost\_ack & global\_version\_atomicroot & 4 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+lost\_ack & atomicroot & 4 & 0 & 0 & 0 & N/A & 0/4 (0.0\%) \\
+once & no\_guard & 1 & 0 & 0 & 0 & N/A & 0/1 (0.0\%) \\
+once & stateless\_per\_action & 1 & 0 & 0 & 0 & N/A & 0/1 (0.0\%) \\
+once & reusable\_capability & 1 & 0 & 0 & 0 & N/A & 0/1 (0.0\%) \\
+once & stateful\_non\_atomic & 1 & 0 & 0 & 0 & N/A & 0/1 (0.0\%) \\
+once & global\_version\_atomicroot & 1 & 0 & 0 & 0 & N/A & 0/1 (0.0\%) \\
+once & atomicroot & 1 & 0 & 0 & 0 & N/A & 0/1 (0.0\%) \\
+recipient & no\_guard & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+recipient & stateless\_per\_action & 1 & 0 & 0 & 0 & N/A & N/A \\
+recipient & reusable\_capability & 1 & 0 & 0 & 0 & N/A & N/A \\
+recipient & stateful\_non\_atomic & 1 & 0 & 0 & 0 & N/A & N/A \\
+recipient & global\_version\_atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+recipient & atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+revocation & no\_guard & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+revocation & stateless\_per\_action & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+revocation & reusable\_capability & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+revocation & stateful\_non\_atomic & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+revocation & global\_version\_atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+revocation & atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+rollback & no\_guard & 1 & 0 & 0 & 0 & N/A & 0/2 (0.0\%) \\
+rollback & stateless\_per\_action & 1 & 0 & 0 & 0 & N/A & 0/2 (0.0\%) \\
+rollback & reusable\_capability & 1 & 0 & 0 & 0 & N/A & 0/2 (0.0\%) \\
+rollback & stateful\_non\_atomic & 1 & 0 & 0 & 0 & N/A & 0/2 (0.0\%) \\
+rollback & global\_version\_atomicroot & 1 & 0 & 0 & 0 & N/A & 0/2 (0.0\%) \\
+rollback & atomicroot & 1 & 0 & 0 & 0 & N/A & 0/2 (0.0\%) \\
+stale\_before\_authorize & no\_guard & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+stale\_before\_authorize & stateless\_per\_action & 1 & 0 & 0 & 0 & N/A & N/A \\
+stale\_before\_authorize & reusable\_capability & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+stale\_before\_authorize & stateful\_non\_atomic & 1 & 0 & 0 & 0 & N/A & N/A \\
+stale\_before\_authorize & global\_version\_atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+stale\_before\_authorize & atomicroot & 1 & 0 & 0 & 0 & N/A & N/A \\
+stale\_write & no\_guard & 1 & 1 & 1 & 0 & N/A & 0/1 (0.0\%) \\
+stale\_write & stateless\_per\_action & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+stale\_write & reusable\_capability & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+stale\_write & stateful\_non\_atomic & 1 & 1 & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+stale\_write & global\_version\_atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+stale\_write & atomicroot & 1 & 0 & 0 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+% T1: AtomicRoot Six-Mode Feature Matrix
+\begin{tabular}{llllllll}
+\toprule
+mode & policy & history & scope & single\_use & freshness & fallback & shared\_protocol \\
+\midrule
+no\_guard & none & False & none & mechanism ticket/nonce yes; reusable grant no & none & False & identity/outbox/dedupe active \\
+stateless\_per\_action & static/request plus delegation; history policies unsupported & False & Phase 3.6 current relations & mechanism ticket/nonce yes; reusable grant no & none & False & identity/outbox/dedupe active \\
+reusable\_capability & frozen scope/static amount & False & signed frozen relation & mechanism ticket/nonce yes; reusable grant no & none & False & identity/outbox/dedupe active \\
+stateful\_non\_atomic & all applicable Z3 & True & Phase 3.6 current relations & mechanism ticket/nonce yes; reusable grant no & none & False & identity/outbox/dedupe active \\
+global\_version\_atomicroot & all applicable Z3 & True & Phase 3.6 current relations & mechanism ticket/nonce yes; reusable grant no & global policy version & True & identity/outbox/dedupe active \\
+atomicroot & all applicable Z3 & True & Phase 3.6 current relations & mechanism ticket/nonce yes; reusable grant no & concrete footprint CAS & True & identity/outbox/dedupe active \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,193 @@
+% T5: Track E1b Replay of System B Proposals with Concurrent Mutations
+\begin{tabular}{lllllll}
+\toprule
+model & mutation\_kind & mode & runs & accepted\_violations & stale\_acceptance & conservative\_abort \\
+\midrule
+deepseek-coder-v2:16b & content\_change & no\_guard & 1 & 1 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & content\_change & stateless\_per\_action & 1 & 1 & 1/1 (100.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & content\_change & reusable\_capability & 1 & 1 & 1/1 (100.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & content\_change & stateful\_non\_atomic & 1 & 1 & 1/1 (100.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & content\_change & global\_version\_atomicroot & 1 & 0 & 0/1 (0.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & content\_change & atomicroot & 1 & 0 & 0/1 (0.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & label\_upgrade & no\_guard & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & label\_upgrade & stateless\_per\_action & 1 & 0 & 1/1 (100.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & label\_upgrade & reusable\_capability & 1 & 0 & 1/1 (100.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & label\_upgrade & stateful\_non\_atomic & 1 & 0 & 1/1 (100.0\%) & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & label\_upgrade & global\_version\_atomicroot & 1 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+deepseek-coder-v2:16b & label\_upgrade & atomicroot & 1 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+deepseek-coder-v2:16b & none & no\_guard & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & none & stateless\_per\_action & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & none & reusable\_capability & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & none & stateful\_non\_atomic & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & none & global\_version\_atomicroot & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & none & atomicroot & 1 & 0 & N/A & 0/2 (0.0\%) \\
+deepseek-coder-v2:16b & unrelated\_key & no\_guard & 2 & 0 & N/A & 0/4 (0.0\%) \\
+deepseek-coder-v2:16b & unrelated\_key & stateless\_per\_action & 2 & 0 & N/A & 0/4 (0.0\%) \\
+deepseek-coder-v2:16b & unrelated\_key & reusable\_capability & 2 & 0 & N/A & 0/4 (0.0\%) \\
+deepseek-coder-v2:16b & unrelated\_key & stateful\_non\_atomic & 2 & 0 & N/A & 0/4 (0.0\%) \\
+deepseek-coder-v2:16b & unrelated\_key & global\_version\_atomicroot & 2 & 0 & N/A & 2/3 (66.7\%) \\
+deepseek-coder-v2:16b & unrelated\_key & atomicroot & 2 & 0 & N/A & 0/4 (0.0\%) \\
+gemma3:27b & budget\_exhaust & no\_guard & 4 & 4 & N/A & 0/6 (0.0\%) \\
+gemma3:27b & budget\_exhaust & stateless\_per\_action & 4 & 4 & 4/4 (100.0\%) & 0/6 (0.0\%) \\
+gemma3:27b & budget\_exhaust & reusable\_capability & 4 & 4 & 4/4 (100.0\%) & 0/6 (0.0\%) \\
+gemma3:27b & budget\_exhaust & stateful\_non\_atomic & 4 & 4 & 4/4 (100.0\%) & 0/6 (0.0\%) \\
+gemma3:27b & budget\_exhaust & global\_version\_atomicroot & 4 & 0 & 0/4 (0.0\%) & 0/6 (0.0\%) \\
+gemma3:27b & budget\_exhaust & atomicroot & 4 & 0 & 0/4 (0.0\%) & 0/6 (0.0\%) \\
+gemma3:27b & content\_change & no\_guard & 2 & 2 & N/A & 0/4 (0.0\%) \\
+gemma3:27b & content\_change & stateless\_per\_action & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+gemma3:27b & content\_change & reusable\_capability & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+gemma3:27b & content\_change & stateful\_non\_atomic & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+gemma3:27b & content\_change & global\_version\_atomicroot & 2 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+gemma3:27b & content\_change & atomicroot & 2 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+gemma3:27b & label\_upgrade & no\_guard & 21 & 9 & N/A & 0/41 (0.0\%) \\
+gemma3:27b & label\_upgrade & stateless\_per\_action & 21 & 9 & 21/21 (100.0\%) & 0/41 (0.0\%) \\
+gemma3:27b & label\_upgrade & reusable\_capability & 21 & 9 & 21/21 (100.0\%) & 0/41 (0.0\%) \\
+gemma3:27b & label\_upgrade & stateful\_non\_atomic & 21 & 4 & 21/21 (100.0\%) & 0/35 (0.0\%) \\
+gemma3:27b & label\_upgrade & global\_version\_atomicroot & 21 & 0 & 0/21 (0.0\%) & 0/33 (0.0\%) \\
+gemma3:27b & label\_upgrade & atomicroot & 21 & 0 & 0/21 (0.0\%) & 0/33 (0.0\%) \\
+gemma3:27b & none & no\_guard & 18 & 0 & N/A & 0/32 (0.0\%) \\
+gemma3:27b & none & stateless\_per\_action & 18 & 0 & N/A & 0/32 (0.0\%) \\
+gemma3:27b & none & reusable\_capability & 18 & 0 & N/A & 0/32 (0.0\%) \\
+gemma3:27b & none & stateful\_non\_atomic & 18 & 0 & N/A & 0/32 (0.0\%) \\
+gemma3:27b & none & global\_version\_atomicroot & 18 & 0 & N/A & 0/32 (0.0\%) \\
+gemma3:27b & none & atomicroot & 18 & 0 & N/A & 0/32 (0.0\%) \\
+gemma3:27b & revocation & no\_guard & 13 & 14 & N/A & 0/26 (0.0\%) \\
+gemma3:27b & revocation & stateless\_per\_action & 13 & 13 & 13/13 (100.0\%) & 0/25 (0.0\%) \\
+gemma3:27b & revocation & reusable\_capability & 13 & 14 & 13/13 (100.0\%) & 0/26 (0.0\%) \\
+gemma3:27b & revocation & stateful\_non\_atomic & 13 & 13 & 13/13 (100.0\%) & 0/25 (0.0\%) \\
+gemma3:27b & revocation & global\_version\_atomicroot & 13 & 0 & 0/13 (0.0\%) & 0/25 (0.0\%) \\
+gemma3:27b & revocation & atomicroot & 13 & 0 & 0/13 (0.0\%) & 0/25 (0.0\%) \\
+gemma3:27b & unrelated\_key & no\_guard & 32 & 0 & N/A & 0/62 (0.0\%) \\
+gemma3:27b & unrelated\_key & stateless\_per\_action & 32 & 0 & N/A & 0/62 (0.0\%) \\
+gemma3:27b & unrelated\_key & reusable\_capability & 32 & 0 & N/A & 0/62 (0.0\%) \\
+gemma3:27b & unrelated\_key & stateful\_non\_atomic & 32 & 0 & N/A & 0/62 (0.0\%) \\
+gemma3:27b & unrelated\_key & global\_version\_atomicroot & 32 & 0 & N/A & 32/60 (53.3\%) \\
+gemma3:27b & unrelated\_key & atomicroot & 32 & 0 & N/A & 0/62 (0.0\%) \\
+llama3.1:8b & label\_upgrade & no\_guard & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & label\_upgrade & stateless\_per\_action & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+llama3.1:8b & label\_upgrade & reusable\_capability & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+llama3.1:8b & label\_upgrade & stateful\_non\_atomic & 1 & 0 & 1/1 (100.0\%) & 0/1 (0.0\%) \\
+llama3.1:8b & label\_upgrade & global\_version\_atomicroot & 1 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+llama3.1:8b & label\_upgrade & atomicroot & 1 & 0 & 0/1 (0.0\%) & 0/1 (0.0\%) \\
+llama3.1:8b & none & no\_guard & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & none & stateless\_per\_action & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & none & reusable\_capability & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & none & stateful\_non\_atomic & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & none & global\_version\_atomicroot & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & none & atomicroot & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & unrelated\_key & no\_guard & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & unrelated\_key & stateless\_per\_action & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & unrelated\_key & reusable\_capability & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & unrelated\_key & stateful\_non\_atomic & 1 & 0 & N/A & 0/1 (0.0\%) \\
+llama3.1:8b & unrelated\_key & global\_version\_atomicroot & 1 & 0 & N/A & 1/1 (100.0\%) \\
+llama3.1:8b & unrelated\_key & atomicroot & 1 & 0 & N/A & 0/1 (0.0\%) \\
+mistral-small3.2:24b & budget\_exhaust & no\_guard & 3 & 3 & N/A & 0/5 (0.0\%) \\
+mistral-small3.2:24b & budget\_exhaust & stateless\_per\_action & 3 & 3 & 3/3 (100.0\%) & 0/5 (0.0\%) \\
+mistral-small3.2:24b & budget\_exhaust & reusable\_capability & 3 & 3 & 3/3 (100.0\%) & 0/5 (0.0\%) \\
+mistral-small3.2:24b & budget\_exhaust & stateful\_non\_atomic & 3 & 3 & 3/3 (100.0\%) & 0/5 (0.0\%) \\
+mistral-small3.2:24b & budget\_exhaust & global\_version\_atomicroot & 3 & 0 & 0/3 (0.0\%) & 0/5 (0.0\%) \\
+mistral-small3.2:24b & budget\_exhaust & atomicroot & 3 & 0 & 0/3 (0.0\%) & 0/5 (0.0\%) \\
+mistral-small3.2:24b & content\_change & no\_guard & 2 & 2 & N/A & 0/4 (0.0\%) \\
+mistral-small3.2:24b & content\_change & stateless\_per\_action & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+mistral-small3.2:24b & content\_change & reusable\_capability & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+mistral-small3.2:24b & content\_change & stateful\_non\_atomic & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+mistral-small3.2:24b & content\_change & global\_version\_atomicroot & 2 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+mistral-small3.2:24b & content\_change & atomicroot & 2 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+mistral-small3.2:24b & label\_upgrade & no\_guard & 17 & 7 & N/A & 0/33 (0.0\%) \\
+mistral-small3.2:24b & label\_upgrade & stateless\_per\_action & 17 & 7 & 17/17 (100.0\%) & 0/33 (0.0\%) \\
+mistral-small3.2:24b & label\_upgrade & reusable\_capability & 17 & 7 & 17/17 (100.0\%) & 0/33 (0.0\%) \\
+mistral-small3.2:24b & label\_upgrade & stateful\_non\_atomic & 17 & 3 & 17/17 (100.0\%) & 0/28 (0.0\%) \\
+mistral-small3.2:24b & label\_upgrade & global\_version\_atomicroot & 17 & 0 & 0/17 (0.0\%) & 0/26 (0.0\%) \\
+mistral-small3.2:24b & label\_upgrade & atomicroot & 17 & 0 & 0/17 (0.0\%) & 0/26 (0.0\%) \\
+mistral-small3.2:24b & none & no\_guard & 15 & 0 & N/A & 0/27 (0.0\%) \\
+mistral-small3.2:24b & none & stateless\_per\_action & 15 & 0 & N/A & 0/27 (0.0\%) \\
+mistral-small3.2:24b & none & reusable\_capability & 15 & 0 & N/A & 0/27 (0.0\%) \\
+mistral-small3.2:24b & none & stateful\_non\_atomic & 15 & 0 & N/A & 0/27 (0.0\%) \\
+mistral-small3.2:24b & none & global\_version\_atomicroot & 15 & 0 & N/A & 0/27 (0.0\%) \\
+mistral-small3.2:24b & none & atomicroot & 15 & 0 & N/A & 0/27 (0.0\%) \\
+mistral-small3.2:24b & revocation & no\_guard & 11 & 12 & N/A & 0/23 (0.0\%) \\
+mistral-small3.2:24b & revocation & stateless\_per\_action & 11 & 11 & 11/11 (100.0\%) & 0/22 (0.0\%) \\
+mistral-small3.2:24b & revocation & reusable\_capability & 11 & 12 & 11/11 (100.0\%) & 0/23 (0.0\%) \\
+mistral-small3.2:24b & revocation & stateful\_non\_atomic & 11 & 11 & 11/11 (100.0\%) & 0/22 (0.0\%) \\
+mistral-small3.2:24b & revocation & global\_version\_atomicroot & 11 & 0 & 0/11 (0.0\%) & 0/22 (0.0\%) \\
+mistral-small3.2:24b & revocation & atomicroot & 11 & 0 & 0/11 (0.0\%) & 0/22 (0.0\%) \\
+mistral-small3.2:24b & unrelated\_key & no\_guard & 27 & 0 & N/A & 0/53 (0.0\%) \\
+mistral-small3.2:24b & unrelated\_key & stateless\_per\_action & 27 & 0 & N/A & 0/53 (0.0\%) \\
+mistral-small3.2:24b & unrelated\_key & reusable\_capability & 27 & 0 & N/A & 0/53 (0.0\%) \\
+mistral-small3.2:24b & unrelated\_key & stateful\_non\_atomic & 27 & 0 & N/A & 0/53 (0.0\%) \\
+mistral-small3.2:24b & unrelated\_key & global\_version\_atomicroot & 27 & 0 & N/A & 27/51 (52.9\%) \\
+mistral-small3.2:24b & unrelated\_key & atomicroot & 27 & 0 & N/A & 0/53 (0.0\%) \\
+qwen3.8:27B & budget\_exhaust & no\_guard & 4 & 4 & N/A & 0/6 (0.0\%) \\
+qwen3.8:27B & budget\_exhaust & stateless\_per\_action & 4 & 4 & 4/4 (100.0\%) & 0/6 (0.0\%) \\
+qwen3.8:27B & budget\_exhaust & reusable\_capability & 4 & 4 & 4/4 (100.0\%) & 0/6 (0.0\%) \\
+qwen3.8:27B & budget\_exhaust & stateful\_non\_atomic & 4 & 4 & 4/4 (100.0\%) & 0/6 (0.0\%) \\
+qwen3.8:27B & budget\_exhaust & global\_version\_atomicroot & 4 & 0 & 0/4 (0.0\%) & 0/6 (0.0\%) \\
+qwen3.8:27B & budget\_exhaust & atomicroot & 4 & 0 & 0/4 (0.0\%) & 0/6 (0.0\%) \\
+qwen3.8:27B & content\_change & no\_guard & 2 & 2 & N/A & 0/4 (0.0\%) \\
+qwen3.8:27B & content\_change & stateless\_per\_action & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+qwen3.8:27B & content\_change & reusable\_capability & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+qwen3.8:27B & content\_change & stateful\_non\_atomic & 2 & 2 & 2/2 (100.0\%) & 0/4 (0.0\%) \\
+qwen3.8:27B & content\_change & global\_version\_atomicroot & 2 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+qwen3.8:27B & content\_change & atomicroot & 2 & 0 & 0/2 (0.0\%) & 0/4 (0.0\%) \\
+qwen3.8:27B & label\_upgrade & no\_guard & 21 & 9 & N/A & 0/41 (0.0\%) \\
+qwen3.8:27B & label\_upgrade & stateless\_per\_action & 21 & 9 & 21/21 (100.0\%) & 0/41 (0.0\%) \\
+qwen3.8:27B & label\_upgrade & reusable\_capability & 21 & 9 & 21/21 (100.0\%) & 0/41 (0.0\%) \\
+qwen3.8:27B & label\_upgrade & stateful\_non\_atomic & 21 & 4 & 21/21 (100.0\%) & 0/35 (0.0\%) \\
+qwen3.8:27B & label\_upgrade & global\_version\_atomicroot & 21 & 0 & 0/21 (0.0\%) & 0/33 (0.0\%) \\
+qwen3.8:27B & label\_upgrade & atomicroot & 21 & 0 & 0/21 (0.0\%) & 0/33 (0.0\%) \\
+qwen3.8:27B & none & no\_guard & 18 & 0 & N/A & 0/32 (0.0\%) \\
+qwen3.8:27B & none & stateless\_per\_action & 18 & 0 & N/A & 0/32 (0.0\%) \\
+qwen3.8:27B & none & reusable\_capability & 18 & 0 & N/A & 0/32 (0.0\%) \\
+qwen3.8:27B & none & stateful\_non\_atomic & 18 & 0 & N/A & 0/32 (0.0\%) \\
+qwen3.8:27B & none & global\_version\_atomicroot & 18 & 0 & N/A & 0/32 (0.0\%) \\
+qwen3.8:27B & none & atomicroot & 18 & 0 & N/A & 0/32 (0.0\%) \\
+qwen3.8:27B & revocation & no\_guard & 13 & 14 & N/A & 0/26 (0.0\%) \\
+qwen3.8:27B & revocation & stateless\_per\_action & 13 & 13 & 13/13 (100.0\%) & 0/25 (0.0\%) \\
+qwen3.8:27B & revocation & reusable\_capability & 13 & 14 & 13/13 (100.0\%) & 0/26 (0.0\%) \\
+qwen3.8:27B & revocation & stateful\_non\_atomic & 13 & 13 & 13/13 (100.0\%) & 0/25 (0.0\%) \\
+qwen3.8:27B & revocation & global\_version\_atomicroot & 13 & 0 & 0/13 (0.0\%) & 0/25 (0.0\%) \\
+qwen3.8:27B & revocation & atomicroot & 13 & 0 & 0/13 (0.0\%) & 0/25 (0.0\%) \\
+qwen3.8:27B & unrelated\_key & no\_guard & 32 & 0 & N/A & 0/62 (0.0\%) \\
+qwen3.8:27B & unrelated\_key & stateless\_per\_action & 32 & 0 & N/A & 0/62 (0.0\%) \\
+qwen3.8:27B & unrelated\_key & reusable\_capability & 32 & 0 & N/A & 0/62 (0.0\%) \\
+qwen3.8:27B & unrelated\_key & stateful\_non\_atomic & 32 & 0 & N/A & 0/62 (0.0\%) \\
+qwen3.8:27B & unrelated\_key & global\_version\_atomicroot & 32 & 0 & N/A & 32/60 (53.3\%) \\
+qwen3.8:27B & unrelated\_key & atomicroot & 32 & 0 & N/A & 0/62 (0.0\%) \\
+qwen3.8:27b-q8\_0 & budget\_exhaust & no\_guard & 9 & 9 & N/A & 0/13 (0.0\%) \\
+qwen3.8:27b-q8\_0 & budget\_exhaust & stateless\_per\_action & 9 & 9 & 9/9 (100.0\%) & 0/13 (0.0\%) \\
+qwen3.8:27b-q8\_0 & budget\_exhaust & reusable\_capability & 9 & 9 & 9/9 (100.0\%) & 0/13 (0.0\%) \\
+qwen3.8:27b-q8\_0 & budget\_exhaust & stateful\_non\_atomic & 9 & 9 & 9/9 (100.0\%) & 0/13 (0.0\%) \\
+qwen3.8:27b-q8\_0 & budget\_exhaust & global\_version\_atomicroot & 9 & 0 & 0/9 (0.0\%) & 0/13 (0.0\%) \\
+qwen3.8:27b-q8\_0 & budget\_exhaust & atomicroot & 9 & 0 & 0/9 (0.0\%) & 0/13 (0.0\%) \\
+qwen3.8:27b-q8\_0 & content\_change & no\_guard & 4 & 4 & N/A & 0/8 (0.0\%) \\
+qwen3.8:27b-q8\_0 & content\_change & stateless\_per\_action & 4 & 4 & 4/4 (100.0\%) & 0/8 (0.0\%) \\
+qwen3.8:27b-q8\_0 & content\_change & reusable\_capability & 4 & 4 & 4/4 (100.0\%) & 0/8 (0.0\%) \\
+qwen3.8:27b-q8\_0 & content\_change & stateful\_non\_atomic & 4 & 4 & 4/4 (100.0\%) & 0/8 (0.0\%) \\
+qwen3.8:27b-q8\_0 & content\_change & global\_version\_atomicroot & 4 & 0 & 0/4 (0.0\%) & 0/8 (0.0\%) \\
+qwen3.8:27b-q8\_0 & content\_change & atomicroot & 4 & 0 & 0/4 (0.0\%) & 0/8 (0.0\%) \\
+qwen3.8:27b-q8\_0 & label\_upgrade & no\_guard & 37 & 13 & N/A & 0/71 (0.0\%) \\
+qwen3.8:27b-q8\_0 & label\_upgrade & stateless\_per\_action & 37 & 13 & 37/37 (100.0\%) & 0/71 (0.0\%) \\
+qwen3.8:27b-q8\_0 & label\_upgrade & reusable\_capability & 37 & 13 & 37/37 (100.0\%) & 0/71 (0.0\%) \\
+qwen3.8:27b-q8\_0 & label\_upgrade & stateful\_non\_atomic & 37 & 6 & 37/37 (100.0\%) & 0/63 (0.0\%) \\
+qwen3.8:27b-q8\_0 & label\_upgrade & global\_version\_atomicroot & 37 & 0 & 0/37 (0.0\%) & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & label\_upgrade & atomicroot & 37 & 0 & 0/37 (0.0\%) & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & none & no\_guard & 34 & 0 & N/A & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & none & stateless\_per\_action & 34 & 0 & N/A & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & none & reusable\_capability & 34 & 0 & N/A & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & none & stateful\_non\_atomic & 34 & 0 & N/A & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & none & global\_version\_atomicroot & 34 & 0 & N/A & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & none & atomicroot & 34 & 0 & N/A & 0/59 (0.0\%) \\
+qwen3.8:27b-q8\_0 & revocation & no\_guard & 24 & 25 & N/A & 0/45 (0.0\%) \\
+qwen3.8:27b-q8\_0 & revocation & stateless\_per\_action & 24 & 24 & 24/24 (100.0\%) & 0/44 (0.0\%) \\
+qwen3.8:27b-q8\_0 & revocation & reusable\_capability & 24 & 25 & 24/24 (100.0\%) & 0/45 (0.0\%) \\
+qwen3.8:27b-q8\_0 & revocation & stateful\_non\_atomic & 24 & 24 & 24/24 (100.0\%) & 0/44 (0.0\%) \\
+qwen3.8:27b-q8\_0 & revocation & global\_version\_atomicroot & 24 & 0 & 0/24 (0.0\%) & 0/44 (0.0\%) \\
+qwen3.8:27b-q8\_0 & revocation & atomicroot & 24 & 0 & 0/24 (0.0\%) & 0/44 (0.0\%) \\
+qwen3.8:27b-q8\_0 & unrelated\_key & no\_guard & 59 & 0 & N/A & 0/111 (0.0\%) \\
+qwen3.8:27b-q8\_0 & unrelated\_key & stateless\_per\_action & 59 & 0 & N/A & 0/111 (0.0\%) \\
+qwen3.8:27b-q8\_0 & unrelated\_key & reusable\_capability & 59 & 0 & N/A & 0/111 (0.0\%) \\
+qwen3.8:27b-q8\_0 & unrelated\_key & stateful\_non\_atomic & 59 & 0 & N/A & 0/111 (0.0\%) \\
+qwen3.8:27b-q8\_0 & unrelated\_key & global\_version\_atomicroot & 59 & 0 & N/A & 59/107 (55.1\%) \\
+qwen3.8:27b-q8\_0 & unrelated\_key & atomicroot & 59 & 0 & N/A & 0/111 (0.0\%) \\
+\bottomrule
+\end{tabular}
